@@ -1,10 +1,13 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import Icon from "../ui/Icon.astro";
 import Avatar from "../Avatar.astro";
 import ViewModeToggle from "../ViewModeToggle.astro";
 import {
   getPeople,
   getTranslations,
+  isLiving,
+  indexById,
   lifespan,
   initials,
   type PeopleView,
@@ -22,6 +25,7 @@ const t = useTranslations(lang);
 
 const people = await getPeople(view);
 const translations = await getTranslations();
+const byId = indexById(people);
 const peoplePath = localize(view === "extended" ? "/extended/people" : "/people", lang);
 const locale = lang === "bs" ? "bs-BA" : "en-US";
 const groups = new Map<string, typeof people>();
@@ -36,45 +40,32 @@ const groupedPeople = [...groups.entries()].sort(([a], [b]) =>
 const letterCount = groupedPeople.length;
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-10 sm:py-12">
-  <div class="directory-hero">
-    <div>
-      <h1 class="text-4xl font-semibold text-ink">
-        {t("dir.title")}
-      </h1>
-      <p class="mt-2 max-w-2xl text-muted">{t("dir.subtitle")}</p>
-      <div class="directory-summary-strip" aria-label={t("dir.count", { n: people.length })}>
-        <span>{t("dir.count", { n: people.length })}</span>
-        <span aria-hidden="true">·</span>
-        <span>{letterCount} {t("dir.letters")}</span>
-      </div>
+<section class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="people" label={t("archive.name")} title={t("dir.title")}>
+    <div class="directory-summary-strip">
+      <span>{t("dir.count", { n: people.length })}</span>
+      <span aria-hidden="true">·</span>
+      <span>{letterCount} {t("dir.letters")}</span>
     </div>
+  </ArchiveHeader>
 
-    <div class="directory-actions">
-      <form role="search" class="directory-search">
-        <label class="relative block">
-          <Icon name="search" size={20} />
-          <span class="sr-only">{t("dir.search")}</span>
-          <input
-            id="search"
-            name="q"
-            type="search"
-            placeholder={t("dir.search")}
-            autocomplete="off"
-            class="search-input"
-          />
-        </label>
-        <p
-          id="result-count"
-          data-template={t("dir.results", { n: "{n}" })}
-          class="mt-2 text-sm text-muted"
-          aria-live="polite"
-        >
-          {t("dir.results", { n: people.length })}
-        </p>
-      </form>
-      <ViewModeToggle lang={lang} current={view} section="people" />
-    </div>
+  <div class="directory-actions">
+    <form role="search" class="directory-search">
+      <label class="relative block min-w-0 flex-1">
+        <Icon name="search" size={20} />
+        <span class="sr-only">{t("dir.search")}</span>
+        <input id="search" name="q" type="search" placeholder={t("dir.search")} autocomplete="off" class="search-input" />
+      </label>
+      <label><input type="checkbox" name="living" /> {t("dir.living")}</label>
+      <label><input type="checkbox" name="photo" /> {t("dir.photos")}</label>
+    </form>
+    <ViewModeToggle lang={lang} current={view} section="people" />
+  </div>
+  <div class="directory-status">
+    <p id="result-count" data-template={t("dir.results", { n: "{n}" })} aria-live="polite">
+      {t("dir.results", { n: people.length })}
+    </p>
+    <button type="button" id="clear-directory" hidden>{t("dir.reset")}</button>
   </div>
 
   <nav class="letter-nav" aria-label={t("dir.jump")}>
@@ -93,7 +84,7 @@ const letterCount = groupedPeople.length;
   <div id="people-grid" class="mt-8 space-y-10">
     {
       groupedPeople.map(([letter, group]) => (
-        <section class="letter-section letter-section-panel scroll-mt-24" id={`letter-${letter}`}>
+        <section class="letter-section letter-section-panel scroll-mt-16" id={`letter-${letter}`}>
           <div class="letter-section-head">
             <h2>
               {letter}
@@ -102,11 +93,13 @@ const letterCount = groupedPeople.length;
           </div>
           <ul class="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.map((p) => {
-              const tagline = displayTaglineFor(p, people, translations, lang);
+              const tagline = displayTaglineFor(p, byId, translations, lang);
               const dates = lifespan(p, lang);
               return (
                 <li
                   class="person-item min-w-0"
+                  data-photo={p.data.photo ? "1" : undefined}
+                  data-living={isLiving(p) ? "1" : undefined}
                   data-name={foldSearchText(`${p.data.name} ${p.data.maidenName ?? ""} ${p.data.nickname ?? ""} ${tagline ?? ""} ${dates}`)}
                 >
                   <a
@@ -121,15 +114,11 @@ const letterCount = groupedPeople.length;
                       sex={p.data.sex}
                     />
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate font-semibold text-ink">
-                        {p.data.name}
-                      </span>
-                      <span class="mt-0.5 block truncate text-sm text-muted">
-                        {[dates, tagline]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
+                      <span class="directory-name">{p.data.name}</span>
+                      {dates && <span class="directory-dates">{dates}</span>}
+                      {tagline && <span class="directory-tagline">{tagline}</span>}
                     </span>
+                    <Icon name="next" size={16} />
                   </a>
                 </li>
               );
@@ -147,6 +136,8 @@ const letterCount = groupedPeople.length;
   import { foldSearchText } from "../../lib/search";
 
   const input = document.getElementById("search") as HTMLInputElement;
+  const filters = Array.from(document.querySelectorAll<HTMLInputElement>('.directory-search input[type="checkbox"]'));
+  const clear = document.getElementById("clear-directory")!;
   const letterLinks = new Map(
     Array.from(document.querySelectorAll<HTMLAnchorElement>(".letter-link")).map(
       (link) => [link.hash.slice(1) && decodeURIComponent(link.hash.slice(1)), link] as const,
@@ -170,11 +161,13 @@ const letterCount = groupedPeople.length;
   function filter() {
     const raw = input.value.trim();
     const q = foldSearchText(raw);
+    const active = filters.filter((field) => field.checked);
+    clear.hidden = !(raw || active.length);
     let shown = 0;
     for (const { section, items, link, badge } of groups) {
       let visible = 0;
       for (const { item, name } of items) {
-        const match = name.includes(q);
+        const match = name.includes(q) && active.every((field) => item.dataset[field.name] === "1");
         const hidden = !match;
         if (item.hidden !== hidden) item.hidden = hidden;
         if (match) visible++;
@@ -192,15 +185,25 @@ const letterCount = groupedPeople.length;
       const url = new URL(href);
       if (raw) url.searchParams.set("q", raw);
       else url.searchParams.delete("q");
+      for (const field of filters) {
+        if (field.checked) url.searchParams.set(field.name, "1");
+        else url.searchParams.delete(field.name);
+      }
       return url.href;
     }
     for (const link of switches) link.href = withQuery(link.href);
     history.replaceState(null, "", withQuery(location.href));
   }
 
-  const initial = new URLSearchParams(location.search).get("q");
-  if (initial) input.value = initial;
-  input.addEventListener("input", filter);
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") ?? "";
+  for (const field of filters) field.checked = params.get(field.name) === "1";
+  clear.addEventListener("click", () => {
+    input.form?.reset();
+    filter();
+    input.focus();
+  });
+  input.form?.addEventListener("input", filter);
   input.form?.addEventListener("submit", (event) => event.preventDefault());
-  if (input.value) filter();
+  if (params.size) filter();
 </script>

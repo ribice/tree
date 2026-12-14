@@ -1,4 +1,5 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import { useTranslations, localize, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -9,11 +10,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section class="mx-auto max-w-4xl px-5 py-12">
-  <div class="thanks-panel">
-    <p class="eyebrow">{t("add.successEyebrow")}</p>
-    <h1>{t("add.successTitle")}</h1>
-    <p>{t("add.successBody")}</p>
+<section class="mx-auto max-w-4xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="check" label={t("add.successEyebrow")} title={t("add.successTitle")} description={t("add.successBody")} foliage>
     <div class="thanks-actions mt-7">
       <a href={localize("/people", lang)} class="button-primary">
         {t("home.ctaDirectory")}
@@ -22,5 +20,5 @@ const t = useTranslations(lang);
         {t("nav.home")}
       </a>
     </div>
-  </div>
+  </ArchiveHeader>
 </section>

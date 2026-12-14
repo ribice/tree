@@ -180,7 +180,8 @@ export function toTreeData(
   translations: Map<string, Translation>,
   locale: Locale,
 ): TreeNodePerson[] {
-  const visibleIds = new Set(people.map((p) => p.id));
+  const byId = indexById(people);
+  const visibleIds = new Set(byId.keys());
   const treeNameFor = (person: Pick<Person, "data">) =>
     treeDisplayName(person.data.name, person.data.maidenName);
 
@@ -193,7 +194,7 @@ export function toTreeData(
       treeName,
       nickname: p.data.nickname,
       sex: p.data.sex,
-      tagline: displayTaglineFor(p, people, translations, locale, treeNameFor),
+      tagline: displayTaglineFor(p, byId, translations, locale, treeNameFor),
       lifespan: lifespan(p, locale),
       birthDate: p.data.born ? publicDate(p.data.born, living) : undefined,
       deathDate: p.data.died ? publicDate(p.data.died, false) : undefined,

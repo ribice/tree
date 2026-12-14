@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeLayout } from "../src/lib/tree-layout";
+import { BOX_W, computeLayout } from "../src/lib/tree-layout";
 import type { TreeNodePerson } from "../src/lib/people";
 
 const person = (over: Partial<TreeNodePerson> & { id: string }): TreeNodePerson => ({
@@ -38,6 +38,19 @@ describe("computeLayout", () => {
   it("connects parents to children", () => {
     const lay = computeLayout(data);
     expect(lay.links.length).toBe(2); // a+b -> c, a+b -> d
+  });
+
+  it("connects the parents’ marriage to their own child even when the child is married", () => {
+    const lay = computeLayout([
+      ...data,
+      person({ id: "e", parents: ["a", "b"], spouses: ["f"] }),
+      person({ id: "f", spouses: ["e"] }),
+    ]);
+    const link = lay.links.find((entry) => entry.toId === "e")!;
+    const child = lay.nodes.find((node) => node.person.id === "e")!;
+    expect(link.parentY).toBe(lay.marriages.find((m) => m.aId === "a")!.y);
+    expect(link.childX).toBe(child.x + BOX_W / 2);
+    expect(link.childY).toBe(child.y);
   });
 
   it("collapses a branch and reports the hidden count", () => {

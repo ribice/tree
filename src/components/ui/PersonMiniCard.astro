@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import Avatar from "../Avatar.astro";
 import { initials, type Person } from "../../lib/people";
 
@@ -31,4 +32,5 @@ const Tag = href ? "a" : "div";
     <span class="mini-card-name">{person.data.name}</span>
     {years && <span class="mini-card-years">{years}</span>}
   </span>
+  {href && <Icon name="next" size={16} />}
 </Tag>

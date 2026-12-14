@@ -48,11 +48,9 @@ export const TreePersonCard = memo(function TreePersonCard({
         title={tooltip}
         onMouseEnter={() => onHoverChange(person.id, true)}
         onMouseLeave={() => onHoverChange(person.id, false)}
-        className={`tree-person-card group relative flex h-full w-full items-center gap-2 rounded-lg border bg-surface px-2.5 py-2 shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg ${sexClass} ${membershipClass} ${
-          highlighted
-            ? "border-accent ring-2 ring-accent ring-offset-2 ring-offset-paper"
-            : "border-line"
-        }`}
+        draggable={false}
+        data-highlighted={highlighted || undefined}
+        className={`tree-person-card ${sexClass} ${membershipClass}`}
       >
         {person.living && (
           <span
@@ -76,16 +74,16 @@ export const TreePersonCard = memo(function TreePersonCard({
           )}
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="line-clamp-2 pr-2 text-[15px] font-semibold text-ink group-hover:text-accent">
+          <span className="tree-person-name line-clamp-2">
             {displayName}
           </span>
           {person.lifespan && (
-            <span className="mt-0.5 block truncate text-xs font-medium text-muted">
+            <span className="tree-person-info">
               {person.lifespan}
             </span>
           )}
-          {person.tagline && (
-            <span className="mt-0.5 line-clamp-2 text-[11px] text-muted">
+          {!person.lifespan && person.tagline && (
+            <span className="tree-person-info">
               {person.tagline}
             </span>
           )}

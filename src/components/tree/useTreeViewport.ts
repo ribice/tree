@@ -17,7 +17,6 @@ const MAX_K = 2.5;
 const MAX_FIT_K = 1.05;
 const KEY_PAN_STEP = 80;
 const REVEAL_MARGIN = 32;
-const OVERLAY_SELECTOR = ".tree-search-panel, .tree-legend, .tree-branch-banner";
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -29,6 +28,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
 
   // Keep the latest coordinates for every input event, but paint at most once
   // per frame. Moving a single SVG group doesn't require reconciling the cards.
+  const zoomLabelRef = useRef<HTMLSpanElement>(null);
   const sceneRef = useRef<SVGGElement>(null);
   const transformRef = useRef<Transform>({ x: 0, y: 0, k: 1 });
   const frame = useRef<number | null>(null);
@@ -38,6 +38,10 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
     frame.current = requestAnimationFrame(() => {
       frame.current = null;
       const { x, y, k } = transformRef.current;
+      const percent = Math.round(k * 100) + "%";
+      if (zoomLabelRef.current && zoomLabelRef.current.textContent !== percent) {
+        zoomLabelRef.current.textContent = percent;
+      }
       sceneRef.current?.setAttribute("transform", `translate(${x},${y}) scale(${k})`);
     });
   }, []);
@@ -68,7 +72,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
   } | null>(null);
 
   const fit = useCallback(() => {
-    const el = containerRef.current;
+    const el = wheelTargetRef.current;
     const lay = layoutRef.current;
     if (!el || !lay.nodes.length) return;
     userMovedRef.current = false;
@@ -79,35 +83,26 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
       ?? lay.nodes[0];
     // Keep five adjacent family cards readable at common desktop widths.
     const k = clamp(vw / 1380, 0.85, 1);
-    const shell = el.getBoundingClientRect();
-    const overlayBottom = Math.max(
-      0,
-      ...Array.from(el.querySelectorAll(OVERLAY_SELECTOR), (overlay) => {
-        const rect = overlay.getBoundingClientRect();
-        return rect.right > shell.left + (vw - BOX_W * k) / 2
-          ? rect.bottom - shell.top : 0;
-      }),
-    );
-    const hasParent = root.person.parents.length > 0;
-    const startY = vw > 980 && hasParent ? GEN_GAP * k + 18 : overlayBottom + 24;
-    const top = branchTarget ? Math.max(overlayBottom + 12, (vh - BOX_H * k) / 2) : startY;
+    const showParent = root.person.parents.length && vh >= (2 * GEN_GAP + BOX_H) * k + 40;
+    const startY = (showParent ? GEN_GAP * k : 0) + 28;
+    const top = branchTarget ? (vh - BOX_H * k) / 2 : startY;
     updateTransform({ k, x: vw / 2 - (root.x + BOX_W / 2) * k, y: top - root.y * k });
   }, [branchTarget, updateTransform]);
 
   const overview = useCallback(() => {
-    const el = containerRef.current;
+    const el = wheelTargetRef.current;
     const lay = layoutRef.current;
     if (!el || !lay.nodes.length) return;
     const vw = el.clientWidth;
     const vh = el.clientHeight;
-    const top = vw < 740 ? 170 : 115;
-    const height = vh - top - 90;
+    const top = 16;
+    const height = vh - 2 * top;
     const k = Math.min((vw - 48) / lay.width, height / lay.height, MAX_FIT_K);
     setTransform({ k, x: (vw - lay.width * k) / 2, y: top + (height - lay.height * k) / 2 });
   }, [setTransform]);
 
   useEffect(() => {
-    const el = containerRef.current;
+    const el = wheelTargetRef.current;
     if (!el) return;
     lastSizeRef.current = { width: el.clientWidth, height: el.clientHeight };
     const resizeObserver = new ResizeObserver(() => {
@@ -136,7 +131,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
   }, [fit, fitKey]);
 
   const localPoint = (clientX: number, clientY: number) => {
-    const rect = containerRef.current!.getBoundingClientRect();
+    const rect = wheelTargetRef.current!.getBoundingClientRect();
     return { x: clientX - rect.left, y: clientY - rect.top };
   };
 
@@ -157,7 +152,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
   // Allow zooming back in gradually from that scale without a sudden jump.
   const onWheel = useCallback((event: WheelEvent) => {
     event.preventDefault();
-    const el = containerRef.current!;
+    const el = wheelTargetRef.current!;
     const rect = el.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;
@@ -257,7 +252,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
   };
 
   const zoomBy = (factor: number) => {
-    const el = containerRef.current!;
+    const el = wheelTargetRef.current!;
     const px = el.clientWidth / 2;
     const py = el.clientHeight / 2;
     const { x, y, k } = transformRef.current;
@@ -310,7 +305,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
 
   /** Pans just enough to bring a keyboard-focused card fully into view. */
   const revealElement = (element: Element) => {
-    const shell = containerRef.current;
+    const shell = wheelTargetRef.current;
     if (!shell) return;
     const view = shell.getBoundingClientRect();
     const rect = element.getBoundingClientRect();
@@ -328,6 +323,7 @@ export function useTreeViewport(layout: Layout, fitKey: string, branchTarget: st
     containerRef,
     wheelTargetRef,
     sceneRef,
+    zoomLabelRef,
     overview,
     setTransform,
     ready,

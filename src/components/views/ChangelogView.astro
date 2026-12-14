@@ -1,4 +1,5 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import { changelog } from "../../lib/changelog";
 import { useTranslations, type Locale } from "../../i18n/ui";
 
@@ -16,21 +17,10 @@ const dateFormatter = new Intl.DateTimeFormat(lang === "bs" ? "bs-BA" : "en-US",
 const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:00:00`));
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-10 sm:py-12">
-  <div class="changelog-hero">
-    <div>
-      <p class="eyebrow">{t("changelog.eyebrow")}</p>
-      <h1 class="mt-3 max-w-3xl text-4xl font-semibold text-ink sm:text-5xl">
-        {t("changelog.title")}
-      </h1>
-      <p class="mt-4 max-w-3xl text-lg leading-8 text-muted">
-        {t("changelog.subtitle")}
-      </p>
-    </div>
-    <span class="changelog-count">
-      {t("changelog.entries", { n: changelog.length })}
-    </span>
-  </div>
+<section class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="history" label={t("changelog.eyebrow")} title={t("changelog.title")} description={t("changelog.subtitle")} foliage>
+    <span class="changelog-count">{changelog.length === 1 ? t("changelog.entry") : t("changelog.entries", { n: changelog.length })}</span>
+  </ArchiveHeader>
 
   <div class="changelog-list" aria-label={t("changelog.title")}>
     {

@@ -2,15 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import type { TreeNodePerson } from "../../lib/people";
 import { ancestorsOf, descendantsOf } from "./relationships";
 
-export function updateBranchParam(id: string | null) {
-  try {
-    const url = new URL(window.location.href);
-    if (id) url.searchParams.set("branch", id);
-    else url.searchParams.delete("branch");
-    window.history.replaceState(null, "", url);
-  } catch {}
-}
-
 export function useBranchMode(people: TreeNodePerson[]) {
   const [branchTarget, setBranchTarget] = useState<string | null>(null);
 
@@ -48,7 +39,6 @@ export function useBranchMode(people: TreeNodePerson[]) {
 
   const clearBranch = () => {
     setBranchTarget(null);
-    updateBranchParam(null);
   };
 
   return {

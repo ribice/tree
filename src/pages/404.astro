@@ -1,17 +1,18 @@
 ---
+import ArchiveHeader from "../components/ui/ArchiveHeader.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout lang="bs" title="404 · Ribić – Kifić">
-  <section class="mx-auto flex max-w-xl flex-col items-center px-5 py-24 text-center">
-    <img src="/favicon.svg" width="72" height="72" alt="" />
-    <h1 class="mt-6 text-4xl font-semibold text-ink">404</h1>
-    <p class="mt-3 text-muted">
-      Ova stranica ne postoji. · This page doesn't exist.
-    </p>
-    <div class="mt-7 flex flex-wrap justify-center gap-3">
-      <a href="/" class="button-primary">Naslovna</a>
-      <a href="/en/" class="button-secondary" lang="en">Home (English)</a>
-    </div>
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    <ArchiveHeader icon="book" title="404" label="Ribić – Kifić" foliage>
+      <p class="mt-3 text-muted">
+        Ova stranica ne postoji. · <span lang="en">This page doesn't exist.</span>
+      </p>
+      <div class="thanks-actions mt-7">
+        <a href="https://stablo.ribic.ba/" class="button-primary">Početna</a>
+        <a href="https://tree.ribic.ba/en/" class="button-secondary" lang="en">Home (English)</a>
+      </div>
+    </ArchiveHeader>
   </section>
 </Layout>

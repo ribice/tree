@@ -14,10 +14,10 @@
   --color-accent-soft: #e7efe6;
   --color-gold: #b48b4b;
   --color-ember: #934728;
-  --color-female: #904d5e;
-  --color-female-soft: #f8eae8;
-  --color-male: #3d6575;
-  --color-male-soft: #e6eff1;
+  --color-female: #914f40;
+  --color-female-soft: #f8e5df;
+  --color-male: #345f61;
+  --color-male-soft: #e1eeeb;
 }
 
 html {
@@ -195,4 +195,15 @@ h1, .section-header h2, .stat-tile dd {
   border-left: 3px solid var(--color-gold);
   padding-left: 1rem;
   color: var(--color-muted);
+}
+
+.archive-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  color: #87632d;
+  text-transform: uppercase;
 }

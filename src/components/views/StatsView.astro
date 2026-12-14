@@ -1,8 +1,10 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import ViewModeToggle from "../ViewModeToggle.astro";
 import {
   getPeople,
   getAllPeople,
+  getTranslations,
   bloodlineIds,
   birthYear,
   generationLookup,
@@ -22,7 +24,7 @@ const t = useTranslations(lang);
 
 const people = await getPeople(view);
 const generation = generationLookup(people);
-const qualityGroups = collectDataQuality(people);
+const qualityGroups = collectDataQuality(people, await getTranslations());
 const dataIssueCount = qualityGroups.reduce((sum, group) => sum + group.issues.length, 0);
 
 const years: number[] = [];
@@ -95,12 +97,12 @@ for (const person of people) {
   const gen = generation(person);
   generationMap.set(gen, (generationMap.get(gen) ?? 0) + 1);
 }
+const maxGenerationCount = Math.max(...generationMap.values(), 1);
 const generationRows = [...generationMap.entries()]
   .sort((a, b) => a[0] - b[0])
   .map(([gen, count]) => ({
     label: t("person.generation", { n: gen }),
     count,
-    percent: pct(count),
   }));
 
 // Decade labels read "1970s" in English but "1970-e" in Bosnian.
@@ -138,29 +140,34 @@ const mapPoints = places
     lat: COORDS[place][0],
     lng: COORDS[place][1],
   }));
-const bounds = { minLat: 41.2, maxLat: 44.7, minLng: 16.6, maxLng: 21.3 };
-const project = (lat: number, lng: number) => ({
-  x: ((lng - bounds.minLng) / (bounds.maxLng - bounds.minLng)) * 680 + 30,
-  y: ((bounds.maxLat - lat) / (bounds.maxLat - bounds.minLat)) * 300 + 28,
-});
-const projectedPoints = mapPoints.map((point) => ({
-  ...point,
-  ...project(point.lat, point.lng),
+// Local equirectangular grid centered near 43° N, with hand-placed labels
+// for neighboring towns that would otherwise overlap.
+const offsets: Record<string, [number, number]> = {
+  Jezero: [-10, 36],
+  Jajce: [4, -22],
+  Zenica: [17, -2],
+  Sarajevo: [20, 10],
+  "Gostivar, Makedonija": [0, 35],
+};
+const projectedPoints = mapPoints.map(({ place, count, lat, lng }) => ({
+  place, count,
+  x: 73 + (lng - 17) * 67,
+  y: 44 + (44.4 - lat) * 92,
+  dx: offsets[place][0],
+  dy: offsets[place][1],
 }));
+const rankings = [
+  { title: t("stats.surnames"), rows: surnames, max: maxSurnameCount },
+  { title: t("stats.places"), rows: places, max: maxPlaceCount },
+];
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-10 sm:py-12">
-  <div class="stats-hero">
-    <div>
-      <p class="eyebrow">{t("stats.subtitle")}</p>
-      <h1 class="mt-3 text-4xl font-semibold text-ink">
-        {t("stats.title")}
-      </h1>
-    </div>
-    <ViewModeToggle lang={lang} current={view} section="stats" />
-  </div>
+<section class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="stats" label={t("archive.name")} title={t("stats.title")}>
+    <div class="mt-4"><ViewModeToggle lang={lang} current={view} section="stats" /></div>
+  </ArchiveHeader>
 
-  <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+  <dl class="archive-totals mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
     {
       cards.map((c) => (
         <StatTile label={c.label} value={c.value} />
@@ -168,174 +175,86 @@ const projectedPoints = mapPoints.map((point) => ({
     }
   </dl>
 
-  <div class="stats-insight-grid mt-10">
+  <div class="stats-insight-grid">
     <section class="stats-insight-card">
       <h2>{t("stats.completeness")}</h2>
-      <ul>
-        {
-          completenessCards.map((item) => (
-            <li>
-              <div>
-                <span>{item.label}</span>
-                <strong>{item.percent}%</strong>
-              </div>
-              <meter min="0" max="100" value={item.percent}>{item.percent}%</meter>
-              <small>{item.count}/{people.length}</small>
-            </li>
-          ))
-        }
+      <ul class="completeness">
+        {completenessCards.map((item) => (
+          <li>
+            <div>
+              <span>{item.label} <small>{item.count}/{people.length}</small></span>
+              <strong>{item.percent}%</strong>
+            </div>
+            <meter aria-label={item.label} min="0" max="100" value={item.percent}>{item.percent}%</meter>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section class="stats-insight-card">
       <h2>{t("stats.generationsChart")}</h2>
-      <ul>
-        {
-          generationRows.map((item) => (
-            <li>
-              <div>
-                <span>{item.label}</span>
-                <strong>{item.count}</strong>
-              </div>
-              <meter min="0" max="100" value={item.percent}>{item.percent}%</meter>
-            </li>
-          ))
-        }
+      <ul class="ranked-bars">
+        {generationRows.map((item) => (
+          <li>
+            <span>{item.label}</span>
+            <meter aria-label={item.label} min="0" max={maxGenerationCount} value={item.count} />
+            <strong>{item.count}</strong>
+          </li>
+        ))}
       </ul>
     </section>
 
-    <section class="stats-insight-card">
+    <section class="stats-insight-card decades">
       <h2>{t("stats.decades")}</h2>
       <ul>
-        {
-          decadeRows.map((item) => (
-            <li>
-              <div>
-                <span>{item.label}</span>
-                <strong>{item.count}</strong>
-              </div>
-              <meter min="0" max="100" value={item.percent}>{item.percent}%</meter>
-            </li>
-          ))
-        }
+        {decadeRows.map((item) => (
+          <li>
+            <strong>{item.count}</strong>
+            <i style={`--height: ${item.percent}%`} aria-hidden="true"></i>
+            <span>{item.label}</span>
+          </li>
+        ))}
       </ul>
     </section>
-  </div>
 
-  <div class="mt-10 grid gap-8 sm:grid-cols-2">
-    <div class="chart-panel p-5">
-      <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">
-        {t("stats.surnames")}
-      </h2>
-      <ul class="mt-4 space-y-3">
-        {
-          surnames.slice(0, 10).map(([name, n]) => (
+    {rankings.map(({ title, rows, max }) => (
+      <section class="stats-insight-card">
+        <h2>{title}</h2>
+        <ul class="ranked-bars">
+          {rows.slice(0, 10).map(([name, n]) => (
             <li>
-              <div class="mb-1 flex items-center justify-between gap-3 text-sm">
-                <span class="font-medium text-ink">{name}</span>
-                <span class="text-muted">{n}</span>
-              </div>
-              <div class="h-2 overflow-hidden rounded-full bg-accent-soft">
-                <span
-                  class="block h-full rounded-full bg-accent"
-                  style={`width: ${(n / maxSurnameCount) * 100}%`}
-                />
-              </div>
+              <span>{name}</span>
+              <meter aria-label={name} min="0" max={max} value={n} />
+              <strong>{n}</strong>
             </li>
-          ))
-        }
-      </ul>
-    </div>
+          ))}
+        </ul>
+      </section>
+    ))}
 
-    <div class="chart-panel p-5">
-      <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">
-        {t("stats.places")}
-      </h2>
-      <ul class="mt-4 space-y-3">
-        {
-          places.slice(0, 10).map(([name, n]) => (
-            <li>
-              <div class="mb-1 flex items-center justify-between gap-3 text-sm">
-                <span class="font-medium text-ink">{name}</span>
-                <span class="text-muted">{n}</span>
-              </div>
-              <div class="h-2 overflow-hidden rounded-full bg-accent-soft">
-                <span
-                  class="block h-full rounded-full bg-gold"
-                  style={`width: ${(n / maxPlaceCount) * 100}%`}
-                />
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
-
-  {
-    mapPoints.length > 0 && (
-      <div class="chart-panel mt-10 overflow-hidden p-5">
-        <h2
-          id="birthplaces-title"
-          class="text-sm font-semibold tracking-wide text-muted uppercase"
-        >
-          {t("stats.map")}
-        </h2>
-        <svg
-          class="mt-4 h-auto w-full"
-          viewBox="0 0 740 370"
-          role="img"
-          aria-labelledby="birthplaces-title"
-        >
-          <rect width="740" height="370" rx="8" fill="var(--color-paper)" />
-          <path
-            d="M96 86 C170 30 305 34 375 92 C470 170 570 128 650 202 C590 286 462 318 340 292 C222 266 120 214 96 86Z"
-            fill="var(--color-accent-soft)"
-            stroke="var(--color-line)"
-            stroke-width="2"
-          />
-          <path
-            d="M112 222 C190 185 255 210 318 176 C388 137 458 159 522 132"
-            fill="none"
-            stroke="var(--color-branch)"
-            stroke-width="2"
-            stroke-dasharray="7 8"
-          />
-          {
-            projectedPoints.map((point) => (
-              <g>
-                <circle
-                  cx={point.x}
-                  cy={point.y}
-                  r={7 + point.count * 1.6}
-                  fill="var(--color-accent)"
-                  fill-opacity="0.22"
-                  stroke="var(--color-accent)"
-                  stroke-width="2"
-                />
-                <circle cx={point.x} cy={point.y} r="3" fill="var(--color-accent)" />
-                <text
-                  x={point.x + 12}
-                  y={point.y - 8}
-                  fill="var(--color-ink)"
-                  font-size="13"
-                  font-weight="650"
-                >
-                  {point.place}
-                </text>
-                <text
-                  x={point.x + 12}
-                  y={point.y + 9}
-                  fill="var(--color-muted)"
-                  font-size="12"
-                >
-                  {point.count}
-                </text>
-              </g>
-            ))
-          }
+    {projectedPoints.length > 0 && (
+      <section class="stats-insight-card place-chart">
+        <h2 id="birthplaces-title">{t("stats.map")}</h2>
+        <svg viewBox="0 0 500 350" role="img" aria-labelledby="birthplaces-title">
+          <defs>
+            <pattern id="grid" width="67" height="92" x="73" y="80.8" patternUnits="userSpaceOnUse">
+              <path d="M67 0H0V92" fill="none" stroke="#cdcdb8" />
+            </pattern>
+          </defs>
+          <rect width="500" height="350" fill="url(#grid)" />
+          <path d="M468 31l-8 22 8-5 8 5z" fill="var(--color-accent)" />
+          <text x="468" y="24" text-anchor="middle">N</text>
+          {projectedPoints.map(({ x, y, dx, dy, place, count }) => (
+            <g>
+              <path d={`M${x} ${y} l${dx} ${dy - 5}`} stroke="var(--color-muted)" />
+              <circle cx={x} cy={y} r="4" fill="var(--color-accent)" stroke="white" />
+              <text x={x + dx} y={y + dy} text-anchor={dx > 10 ? "start" : "middle"}>
+                {place} · {count}
+              </text>
+            </g>
+          ))}
         </svg>
-      </div>
-    )
-  }
+      </section>
+    )}
+  </div>
 </section>

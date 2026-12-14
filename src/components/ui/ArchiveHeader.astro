@@ -1,0 +1,61 @@
+---
+import type { ComponentProps } from "astro/types";
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: ComponentProps<typeof Icon>["name"];
+  label: string;
+  title: string;
+  description?: string;
+  foliage?: boolean;
+}
+const { icon, label, title, description, foliage } = Astro.props;
+---
+<header class:list={["archive-heading", { foliage }]}>
+  <div class="archive-label"><Icon name={icon} />{label}</div>
+  <h1>{title}</h1>
+  {description && <p>{description}</p>}
+  <slot />
+</header>
+
+<style>
+  .archive-heading {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #f8f4e9;
+  }
+  .archive-heading::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 32%;
+    background: url("../../assets/village.webp") right 60% / cover no-repeat;
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(to right, transparent, black 76%);
+  }
+  .foliage::before {
+    background: url("../../assets/oak.webp") left top / contain no-repeat;
+    transform: scaleX(-1);
+    mask-image: none;
+    left: 69%;
+  }
+  h1 {
+    margin: .45rem 0;
+    font: 550 clamp(1.95rem, 4vw, 2.8rem)/1.15 var(--font-serif);
+    color: var(--color-ink);
+    letter-spacing: -.035em;
+  }
+  p {
+    max-width: min(40rem, 72%);
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  @media (width < 44rem) {
+    .archive-heading::before { opacity: .35; }
+    p { max-width: none; color: var(--color-ink); }
+  }
+</style>

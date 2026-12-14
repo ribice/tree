@@ -1,29 +1,22 @@
-import { computeLayout, BOX_W, BOX_H } from "./tree-layout";
+import { connectorPath, computeLayout, BOX_W, BOX_H } from "./tree-layout";
 import type { TreeNodePerson } from "./people";
 
 // Standalone SVG can't use CSS variables, so colors are inlined here.
 const C = {
-  paper: "#fbfaf6",
-  surface: "#ffffff",
-  ink: "#0e1a26",
-  muted: "#57616f",
-  line: "#e3e0d6",
+  paper: "#faf8f0",
+  surface: "#fffef9",
+  ink: "#19392f",
+  muted: "#59665c",
+  line: "#d4d8c9",
   branch: "#9db6a4",
-  accent: "#005f43",
-  accentSoft: "#dcf5e9",
+  accent: "#26533f",
+  accentSoft: "#e1eeeb",
 };
 
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const trunc = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-function elbow(x1: number, y1: number, x2: number, y2: number): string {
-  const my = (y1 + y2) / 2;
-  if (Math.abs(x1 - x2) < 1) return `M${x1},${y1} V${y2}`;
-  const r = Math.min(14, Math.abs(x2 - x1) / 2, Math.abs(my - y1));
-  const d = x2 > x1 ? 1 : -1;
-  return `M${x1},${y1} V${my - r} Q${x1},${my} ${x1 + d * r},${my} H${x2 - d * r} Q${x2},${my} ${x2},${my + r} V${y2}`;
-}
 
 /** Render the full (expanded) tree as a standalone, printable SVG document. */
 export function renderPosterSVG(
@@ -49,7 +42,7 @@ export function renderPosterSVG(
 
   for (const l of lay.links) {
     parts.push(
-      `<path d="${elbow(l.parentX, l.parentY, l.childX, l.childY)}" fill="none" stroke="${C.branch}" stroke-width="2"/>`,
+      `<path d="${connectorPath(l)}" fill="none" stroke="${C.branch}" stroke-width="2"/>`,
     );
   }
   for (const m of lay.marriages) {

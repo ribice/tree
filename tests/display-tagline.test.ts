@@ -72,6 +72,13 @@ describe("displayTaglineFor", () => {
     );
   });
 
+  it("uses natural English relationship wording with an indexed directory", () => {
+    const child = person({ parents: ["father"], tagline: "Sin Avde" });
+    const father = person({ id: "father", name: "Avdo Ribić" });
+    const index = new Map([["father", father]]);
+    expect(displayTaglineFor(child, index, new Map(), "en")).toBe("Son of Avdo Ribić");
+  });
+
   it("keeps authored taglines intact", () => {
     const authored = person({
       id: "akif",

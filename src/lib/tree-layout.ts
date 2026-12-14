@@ -3,9 +3,9 @@ import type { TreeNodePerson } from "./people";
 
 // Box / spacing geometry (in SVG units). Shared with the renderer.
 export const BOX_W = 216;
-export const BOX_H = 104;
+export const BOX_H = 90;
 export const COUPLE_GAP = 22; // gap between two spouses in a couple
-export const GEN_GAP = 196; // vertical distance between generations
+export const GEN_GAP = 164; // vertical distance between generations
 const SIBLING_MARGIN = 32; // extra space between adjacent units
 
 interface ExtraPartner {
@@ -37,6 +37,7 @@ export interface Toggle {
   x: number;
   y: number;
   anchorId: string;
+  couple: boolean;
   collapsed: boolean;
   count: number;
 }
@@ -295,6 +296,7 @@ export function computeLayout(
         x: ux,
         y: y + BOX_H,
         anchorId: anchor.id,
+        couple: Boolean(spouse),
         collapsed: node.data.collapsed,
         count: node.data.hiddenCount,
       });
@@ -341,8 +343,8 @@ export function computeLayout(
           partnerIndex >= 0
             ? anchorCx - (partnerIndex + 0.5) * COUPLE_STEP
             : ux,
-        parentY: y + BOX_H,
-        childX: centerX(child),
+        parentY: y + (spouse ? BOX_H / 2 : BOX_H),
+        childX: centerX(child) - (child.data.spouse ? COUPLE_STEP / 2 : 0),
         childY: rowY(child.depth),
         fromId: anchor.id,
         toId: child.data.anchor.id,
@@ -384,4 +386,14 @@ export function computeLayout(
   const height = Math.max(...ys) - minY + pad * 2;
 
   return { nodes, marriages, links, toggles, width, height };
+}
+
+/** Join the parents to their child's own card. Route the bend between rows. */
+export function connectorPath(link: ParentChildLink): string {
+  const { parentX: x1, parentY: y1, childX: x2, childY: y2 } = link;
+  const mid = y2 - (GEN_GAP - BOX_H) / 2;
+  if (Math.abs(x1 - x2) < 1) return `M${x1},${y1} V${y2}`;
+  const r = Math.min(14, Math.abs(x2 - x1) / 2, y2 - mid);
+  const d = x2 > x1 ? 1 : -1;
+  return `M${x1},${y1} V${mid - r} Q${x1},${mid} ${x1 + d * r},${mid} H${x2 - d * r} Q${x2},${mid} ${x2},${mid + r} V${y2}`;
 }

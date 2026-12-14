@@ -1,4 +1,5 @@
 ---
+import Icon from "../ui/Icon.astro";
 import FamilyTree from "../FamilyTree.tsx";
 import ViewModeToggle from "../ViewModeToggle.astro";
 import { getPeople, type PeopleView } from "../../lib/people";
@@ -19,6 +20,7 @@ const peoplePath = localize(view === "extended" ? "/extended/people" : "/people"
 
 const labels = {
   hint: t("tree.hint"),
+  collapse: t("tree.collapse"),
   zoomIn: t("tree.zoomIn"),
   zoomOut: t("tree.zoomOut"),
   reset: t("tree.reset"),
@@ -50,29 +52,25 @@ const labels = {
 ---
 
 <link rel="preload" href={dataUrl} as="fetch" crossorigin="anonymous" />
-<section
-  class="tree-topper mx-auto flex max-w-[1600px] flex-col gap-4 px-5 pt-5 pb-3 sm:flex-row sm:pt-6 sm:flex-wrap sm:items-end sm:justify-between"
->
-  <div>
-    <p class="eyebrow">{t("home.eyebrow", { n: familyCount })}</p>
-    <h1 class="mt-2 text-3xl font-semibold text-ink sm:text-4xl">
-      {t("tree.title")}
-    </h1>
-    <p class="tree-subtitle mt-2 max-w-2xl text-muted">{t("tree.subtitle")}</p>
-  </div>
-  <div class="tree-actions">
-    <a
-      href={localize(view === "extended" ? "/extended/poster.svg" : "/poster.svg", lang)}
-      download
-      class="button-secondary w-fit text-sm"
-    >
-      ↓ {t("tree.poster")}
-    </a>
-    <ViewModeToggle lang={lang} current={view} section="tree" />
-  </div>
-</section>
-
-<section class="mx-auto max-w-[1600px] px-5 pb-12">
+<section class="tree-page">
+  <header class="tree-topper">
+    <div class="tree-title">
+      <h1>{t("tree.title")}</h1>
+      <span><Icon name="people" />{t("home.eyebrow", { n: familyCount })}</span>
+    </div>
+    <div class="tree-actions">
+      <ViewModeToggle lang={lang} current={view} section="tree" />
+      <a
+        href={localize(view === "extended" ? "/extended/poster.svg" : "/poster.svg", lang)}
+        download
+        class="tree-download"
+        aria-label={t("tree.poster")}
+        title={t("tree.poster")}
+      >
+        <Icon name="download" /><span>{t("tree.poster")}</span>
+      </a>
+    </div>
+  </header>
   <noscript>
     <p class="surface-panel mb-4 p-4 text-muted">
       <a href={peoplePath} class="text-accent underline">{t("nav.directory")}</a>

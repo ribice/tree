@@ -195,8 +195,11 @@ const jsonLdItems = [
       <div
         class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-muted"
       >
-        <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t("nav.footer")}>
-          <a href={localize("/stats", lang)} class="transition hover:text-accent"
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-3 text-ink" aria-label={t("nav.footer")}>
+          <a class="mr-auto flex w-full items-center gap-2 font-serif text-lg sm:w-auto" href={localize("/", lang)}>
+            <img src="/favicon.svg" alt="" width="34" height="34" /> Ribić – Kifić
+          </a>
+          <a href={sectionPath("stats")} class="transition hover:text-accent"
             >{t("stats.title")}</a
           >
           <a href={localize("/changelog", lang)} class="transition hover:text-accent"
@@ -206,12 +209,12 @@ const jsonLdItems = [
             >{t("quality.title")}</a
           >
         </nav>
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-1 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p>{t("footer.tagline")}</p>
           <p>
             <a
               href="https://github.com/ribice/tree"
-              class="font-medium text-accent hover:underline">{t("footer.github")}</a
+              class="inline-flex items-center gap-1 font-medium text-accent hover:underline">{t("footer.github")} <Icon name="external" size={14} /></a
             >
           </p>
         </div>

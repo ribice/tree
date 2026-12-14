@@ -1,5 +1,7 @@
 ---
 import { render } from "astro:content";
+import Icon from "../ui/Icon.astro";
+import { ancestralLine } from "../../lib/ancestry";
 import Avatar from "../Avatar.astro";
 import Lightbox from "../Lightbox.astro";
 import {
@@ -38,6 +40,10 @@ const { Content } = await render(bioEntry as Person);
 const tagline = displayTaglineFor(person, people, translations, lang);
 const peoplePath = localize(isExtendedProfile ? "/extended/people" : "/people", lang);
 
+const lineage = ancestralLine(person, people);
+const position = people.findIndex((p) => p.id === person.id);
+const previous = people[position - 1];
+const next = people[position + 1];
 const span = lifespan(person, lang);
 const { data } = person;
 const living = isLiving(person);
@@ -70,11 +76,11 @@ const spanWithAge = span && ageLabel ? `${span} · ${ageLabel}` : span;
 const treeBasePath = localize(isExtendedProfile ? "/extended/tree" : "/tree", lang);
 const treeHref = `${treeBasePath}?focus=${person.id}`;
 const branchHref = `${treeBasePath}?branch=${person.id}`;
-const suggestHref = `${localize("/add", lang)}?about=${encodeURIComponent(data.name)}`;
+const suggestHref = `${localize("/add", lang)}?about=${encodeURIComponent(data.name)}&profile=${encodeURIComponent(person.id)}`;
 const heroMeta = [
-  span && { icon: "📅", value: spanWithAge },
-  data.birthplace && { icon: "📍", value: data.birthplace },
-].filter(Boolean) as { icon?: string; value: string }[];
+  span && { icon: "calendar", value: spanWithAge },
+  data.birthplace && { icon: "pin", value: data.birthplace },
+].filter(Boolean) as { icon: "calendar" | "pin"; value: string }[];
 const missingFacts = [
   !data.born && t("person.unknownBirth"),
   !data.birthplace && t("person.unknownBirthplace"),
@@ -93,7 +99,7 @@ const miniMapGroups = [
     return {
       label: group.label,
       total: group.people.length,
-      visibleItems: visiblePeople.map((p) => ({ p })),
+      visibleItems: visiblePeople,
       overflow: group.people.slice(relativeLimit),
       remaining: Math.max(group.people.length - visiblePeople.length, 0),
     };
@@ -102,143 +108,110 @@ const miniMapGroups = [
 const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0);
 ---
 
-<article class="mx-auto max-w-6xl px-5 py-10">
-  <div class="flex items-center gap-3">
-    <a href={peoplePath} class="text-sm text-muted hover:text-accent">
-      ← {t("person.back")}
-    </a>
-  </div>
+<article class="profile-page">
+  <nav class="profile-nav" aria-label={t("nav.directory")}>
+    <a href={peoplePath}><Icon name="left" />{t("person.back")}</a>
+    <div>
+      {previous && (
+        <a href={`${peoplePath}/${previous.id}`} aria-label={`${t("person.previous")} · ${previous.data.name}`} title={previous.data.name}>
+          <Icon name="prev" size={16} /><span>{t("person.previous")}</span>
+        </a>
+      )}
+      {next && (
+        <a href={`${peoplePath}/${next.id}`} aria-label={`${t("person.next")} · ${next.data.name}`} title={next.data.name}>
+          <span>{t("person.next")}</span><Icon name="next" size={16} />
+        </a>
+      )}
+    </div>
+  </nav>
 
-  <header class="profile-hero mt-6" data-sex={data.sex}>
-    <div class="profile-hero-grid">
-      <div class="profile-hero-main">
-        <Avatar
-          name={data.name}
-          photo={data.photo}
-          initials={initials(data.name)}
-          sex={data.sex}
-          size="lg"
-          lightbox
-          class="profile-avatar"
-        />
-        <div class="profile-identity min-w-0">
-          <div class="profile-title-stack">
-            <div class="profile-title-row">
-              <h1 class="profile-name">
-                {data.name}
-              </h1>
-              {
-                living && (
-                  <span class="profile-living-badge">
-                    <span aria-hidden="true" />
-                    {t("person.living")}
-                  </span>
-                )
-              }
-            </div>
-            {
-              (data.maidenName || nickname) && (
-                <div class="profile-name-notes">
-                  {data.maidenName && <p>{t("person.nee")} {data.maidenName}</p>}
-                  {nickname && <p>“{nickname}”</p>}
-                </div>
-              )
-            }
-          </div>
-          <ul class="profile-meta-list" aria-label={t("person.facts")}>
-            {
-              heroMeta.map((meta) => (
-                <li>
-                  {
-                    meta.icon && (
-                      <span class="profile-meta-icon" aria-hidden="true">
-                        {meta.icon}
-                      </span>
-                    )
-                  }
-                  <span>{meta.value}</span>
-                </li>
-              ))
-            }
-          </ul>
-          {tagline && <p class="profile-tagline">{tagline}</p>}
-          {
-            missingFacts.length > 0 && (
-              <div class="mt-3 flex flex-wrap gap-2">
-                <span class="data-quality-badge">{t("person.needsDetails")}</span>
-                {missingFacts.slice(0, 3).map((item) => (
-                  <span class="data-quality-missing">{item}</span>
-                ))}
-              </div>
-            )
-          }
-          <div class="profile-hero-actions">
-            <a href={treeHref} class="profile-action">{t("person.viewInTree")}</a>
-            <a href={branchHref} class="profile-action profile-action--ghost">
-              {t("person.openBranch")}
-            </a>
-            <a href={suggestHref} class="profile-action profile-action--ghost">
-              {t("person.suggest")}
-            </a>
-          </div>
-        </div>
+  <header class="profile-hero">
+    <Avatar name={data.name} photo={data.photo} initials={initials(data.name)}
+      sex={data.sex} size="lg" lightbox class="profile-avatar" />
+    <div class="profile-title-stack">
+      <p class="archive-label">
+        {lineage.length > 1 ? t("person.generation", { n: lineage.length }) : t("archive.name")}
+        {living && <span class="profile-living-badge">{t("person.living")}</span>}
+      </p>
+      <h1>{data.name}</h1>
+      {(data.maidenName || nickname) && (
+        <p class="profile-name-notes">
+          {[data.maidenName && `${t("person.nee")} ${data.maidenName}`, nickname && `“${nickname}”`].filter(Boolean).join(" · ")}
+        </p>
+      )}
+      {heroMeta.length > 0 && (
+        <ul class="profile-meta-list" aria-label={t("person.facts")}>
+          {heroMeta.map(({ icon, value }) => <li><Icon name={icon} size={17} />{value}</li>)}
+        </ul>
+      )}
+      {tagline && <p class="profile-tagline">{tagline}</p>}
+      <div class="profile-hero-actions">
+        <a href={treeHref} class="button-primary"><Icon name="tree" />{t("person.viewInTree")}</a>
+        <a href={branchHref} class="button-secondary"><Icon name="branch" />{t("person.openBranch")}</a>
       </div>
-      {
-        miniMapGroups.length > 0 && (
-          <aside class="profile-relatives-panel" aria-label={t("person.familyMap")}>
-            <div class="profile-relatives-header">
-              <h2>{t("person.familyMap")}</h2>
-              <span class="profile-relatives-count">{relativeCount}</span>
-            </div>
-            <div class="profile-hero-relatives">
-              {miniMapGroups.map((group) => (
-                <div class="family-mini-map-group">
-                  <h3>
-                    <span>{group.label}</span>
-                    <span class="family-mini-count">{group.total}</span>
-                  </h3>
-                  <ul>
-                    {group.visibleItems.map(({ p: rel }) => (
-                      <li>
-                        <PersonMiniCard person={rel} href={`${peoplePath}/${rel.id}`} />
-                      </li>
-                    ))}
-                    {
-                      group.remaining > 0 && (
-                        <li>
-                          <details>
-                            <summary class="profile-mini-overflow">
-                              {t("tree.showMore", { n: group.remaining })}
-                            </summary>
-                            <ul>
-                              {group.overflow.map((rel) => (
-                                <li>
-                                  <PersonMiniCard person={rel} href={`${peoplePath}/${rel.id}`} />
-                                </li>
-                              ))}
-                            </ul>
-                          </details>
-                        </li>
-                      )
-                    }
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </aside>
-        )
-      }
     </div>
   </header>
 
   {data.photo && <Lightbox closeLabel={t("common.close")} />}
 
-  <section class="profile-bio-section mt-8">
-    <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">
-      {t("person.bio")}
-    </h2>
-    <div class="prose mt-4 max-w-none text-ink">
-      <Content />
-    </div>
-  </section>
+  <div class="profile-body">
+    {relativeCount > 0 && (
+      <aside class="profile-hero-relatives" aria-label={t("person.familyMap")}>
+        <div class="profile-relatives-header">
+          <h2><Icon name="people" size={23} />{t("person.familyMap")}</h2>
+          <span class="profile-relatives-count">{relativeCount}</span>
+        </div>
+        {miniMapGroups.map((group) => (
+          <div class="family-mini-map-group">
+            <h3>{group.label}</h3>
+            <ul>
+              {group.visibleItems.map((rel) => (
+                <li><PersonMiniCard person={rel} href={`${peoplePath}/${rel.id}`} /></li>
+              ))}
+            </ul>
+            {group.remaining > 0 && (
+              <details>
+                <summary class="profile-mini-overflow">{t("tree.showMore", { n: group.remaining })}</summary>
+                <ul>
+                  {group.overflow.map((rel) => (
+                    <li><PersonMiniCard person={rel} href={`${peoplePath}/${rel.id}`} /></li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        ))}
+      </aside>
+    )}
+    <section class="profile-bio-section">
+      <h2><Icon name="book" size={24} />{t("person.bio")}</h2>
+      <div class="prose">
+        {bioEntry.body?.trim() ? <Content /> : <p>{t("person.empty")}</p>}
+      </div>
+    </section>
+    {lineage.length > 1 && (
+      <section class="profile-line">
+        <h2><Icon name="branch" size={23} />{t("person.line")}</h2>
+        <ol>
+          {lineage.map((ancestor, index) => (
+            <li>
+              {index > 0 && <Icon name="next" size={15} />}
+              {ancestor.id === person.id
+                ? <span aria-current="page">{data.name}</span>
+                : <a href={`${peoplePath}/${ancestor.id}`}>{ancestor.data.name}</a>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    <section class="profile-correction">
+      {missingFacts.length > 0 && (
+        <div>
+          <h3>{t("person.contribute")}</h3>
+          <p><span class="data-quality-badge">{t("person.missingData")}</span> · {missingFacts.join(" · ")}</p>
+        </div>
+      )}
+      <a href={suggestHref}><Icon name="edit" size={16} />{t("person.suggest")}</a>
+    </section>
+  </div>
 </article>

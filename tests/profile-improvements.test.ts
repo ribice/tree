@@ -9,8 +9,8 @@ describe("profile improvements", () => {
   it("keeps core profile facts in one compact header row", () => {
     expect(profileView).toContain("profile-meta-list");
     expect(profileView).toContain("heroMeta");
-    expect(profileView).toContain("📅");
-    expect(profileView).toContain("📍");
+    expect(profileView).toContain('icon: "calendar"');
+    expect(profileView).toContain('icon: "pin"');
     expect(profileView).not.toContain("profile-ribbon");
     expect(profileView).not.toContain("profile-snapshot");
     expect(profileView).not.toContain("snapshotCards");
@@ -26,16 +26,13 @@ describe("profile improvements", () => {
     expect(ui).toContain('"person.unknownBirth"');
   });
 
-  it("shows the relatives inside the hero, above the biography", () => {
+  it("pairs the biography with the family list and a linked ancestral line", () => {
     expect(profileView).toContain("profile-hero-relatives");
     expect(profileView).toContain("profile-bio-section");
-    // Relatives live inside the hero box now, ahead of the bio.
-    expect(profileView.indexOf("profile-hero-relatives")).toBeLessThan(
-      profileView.indexOf("profile-bio-section"),
-    );
-    // No separate family-map card heading/link anymore.
-    expect(profileView).not.toContain("family-mini-map-head");
-    expect(profileView).not.toContain("kin-panel");
+    expect(profileView).toContain("ancestralLine(person, people)");
+    expect(profileView).toContain("ancestor.id");
+    expect(profileView).toContain("profile-line");
+    expect(styles).toContain(".profile-body");
   });
 
   it("adds clearer visual hierarchy to the profile header and relatives", () => {

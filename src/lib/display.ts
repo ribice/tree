@@ -67,7 +67,7 @@ function localizedRawTagline(
 
 export function displayTaglineFor(
   person: PersonLike,
-  people: PersonLike[],
+  people: PersonLike[] | ReadonlyMap<string, PersonLike>,
   translations: Map<string, Translation>,
   locale: Locale,
   displayNameFor: DisplayNameFor = (p) => p.data.name,
@@ -75,14 +75,15 @@ export function displayTaglineFor(
   const raw = localizedRawTagline(person, translations, locale);
   if (!raw) return undefined;
 
-  const byId = new Map(people.map((p) => [p.id, p]));
+  const byId = Array.isArray(people) ? new Map(people.map((p) => [p.id, p])) : people;
+  const connector = locale === "en" ? " of " : ": ";
   if (childStarts.test(raw) && person.data.parents?.length) {
     const names = person.data.parents
       .map((id) => byId.get(id))
       .filter((parent): parent is PersonLike => Boolean(parent))
       .map(displayNameFor)
       .filter((name): name is string => Boolean(name));
-    if (names.length) return `${childLabel(person, locale, raw)}: ${joinNames(names, locale)}`;
+    if (names.length) return `${childLabel(person, locale, raw)}${connector}${joinNames(names, locale)}`;
   }
 
   if (spouseStarts.test(raw) && spouseIds(person).length) {
@@ -91,7 +92,7 @@ export function displayTaglineFor(
       .filter((spouse): spouse is PersonLike => Boolean(spouse))
       .map(displayNameFor)
       .filter((name): name is string => Boolean(name));
-    if (names.length) return `${spouseLabel(person, locale, raw)}: ${joinNames(names, locale)}`;
+    if (names.length) return `${spouseLabel(person, locale, raw)}${connector}${joinNames(names, locale)}`;
   }
 
   return raw;

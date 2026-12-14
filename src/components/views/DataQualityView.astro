@@ -1,4 +1,5 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import { getPeople, getTranslations } from "../../lib/people";
 import {
   collectDataQuality,
@@ -6,6 +7,7 @@ import {
   type DataQualityKind,
 } from "../../lib/data-quality";
 import { useTranslations, localize, type Locale } from "../../i18n/ui";
+import Icon from "../ui/Icon.astro";
 import Panel from "../ui/Panel.astro";
 import StatTile from "../ui/StatTile.astro";
 
@@ -84,21 +86,12 @@ const qualityCategories = [
   .filter((category) => category.count > 0);
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-10 sm:py-12">
-  <div class="quality-hero">
-    <div>
-      <p class="eyebrow">{t("quality.eyebrow")}</p>
-      <h1>{t("quality.title")}</h1>
-      <p>{t("quality.subtitle")}</p>
-    </div>
-    <div class="quality-hero-meter" aria-label={t("quality.totalIssues")}>
-      <strong>{totalIssues}</strong>
-      <span>{t("quality.totalIssues")}</span>
-      <small>{issueRate} {t("quality.issueRate")}</small>
-    </div>
-  </div>
+<section class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="file" label={t("quality.eyebrow")} title={t("quality.title")} description={t("quality.subtitle")} foliage>
+    <div class="quality-hero-meter">{issueRate} {t("quality.issueRate")}</div>
+  </ArchiveHeader>
 
-  <dl class="mt-6 grid gap-3 sm:grid-cols-3">
+  <dl class="archive-totals mt-6 grid grid-cols-3">
     <StatTile label={t("quality.totalIssues")} value={totalIssues} />
     <StatTile label={t("quality.peopleChecked")} value={people.length} />
     <StatTile label={t("quality.groups")} value={groups.length} />
@@ -123,15 +116,16 @@ const qualityCategories = [
             <h2>{category.label}</h2>
             <p>{category.count} {t("quality.totalIssues").toLocaleLowerCase()}</p>
           </div>
-          <div class="quality-grid">
+          <Panel class="quality-grid">
             {category.groups.map((group) => (
-              <Panel class="quality-panel">
-                <header>
-                  <h3>{labels[group.kind]}</h3>
+              <details class="quality-panel">
+                <summary>
+                  <strong>{labels[group.kind]}</strong>
                   <span>{group.issues.length}</span>
-                </header>
+                  <Icon name="next" />
+                </summary>
                 <ul>
-                  {group.issues.slice(0, 24).map((issue) => (
+                  {group.issues.map((issue) => (
                     <li>
                       <a href={`${peoplePath}/${issue.personId}`}>
                         {issue.personName}
@@ -143,20 +137,15 @@ const qualityCategories = [
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {t("quality.openFile")}
+                          {t("quality.openFile")} <Icon name="external" size={14} />
                         </a>
                       </div>
                     </li>
                   ))}
                 </ul>
-                {group.issues.length > 24 && (
-                  <p class="quality-more">
-                    {t("quality.more", { n: group.issues.length - 24 })}
-                  </p>
-                )}
-              </Panel>
+              </details>
             ))}
-          </div>
+          </Panel>
         </section>
       ))
     }

@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import type { TreeNodePerson } from "../lib/people";
 import { foldSearchText } from "../lib/search";
 import {
+  connectorPath,
   computeLayout,
   BOX_W,
   BOX_H,
@@ -17,6 +18,7 @@ import { useTreeViewport } from "./tree/useTreeViewport";
 
 export interface TreeLabels {
   hint: string;
+  collapse: string;
   zoomIn: string;
   zoomOut: string;
   reset: string;
@@ -91,6 +93,7 @@ export default function FamilyTree({
   const {
     containerRef,
     sceneRef,
+    zoomLabelRef,
     overview,
     setTransform,
     ready,
@@ -112,7 +115,7 @@ export default function FamilyTree({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const urlFocusHandled = useRef(false);
+  const [urlFocusHandled, setUrlFocusHandled] = useState(false);
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
   const moveDomFocus = useRef(false);
@@ -145,23 +148,22 @@ export default function FamilyTree({
   );
 
   useEffect(() => {
-    if (urlFocusHandled.current || !people.length) return;
-    urlFocusHandled.current = true;
-    // Deep-link: ?focus=<id> reveals, centers and highlights a person.
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("focus") || params.get("branch");
-      if (id && people.some((p) => p.id === id)) {
-        const path = revealPathOf(id, people);
-        setCollapsed((prev) => {
-          const next = new Set(prev);
-          for (const a of path) next.delete(a);
-          return next;
-        });
-        setFocusTarget(id);
-      }
-    } catch {}
-  }, [people]);
+    if (urlFocusHandled || !people.length) return;
+    setUrlFocusHandled(true);
+    // A branch opens with all descendants. Ordinary focus reveals only its path.
+    const params = new URLSearchParams(window.location.search);
+    const focus = params.get("focus");
+    const id = treePeople.find((person) => person.id === focus)?.id ?? branchPerson?.id;
+    if (!id) return;
+    const path = revealPathOf(id, people);
+    setCollapsed((prev) => {
+      if (branchPerson) return new Set<string>();
+      const next = new Set(prev);
+      for (const a of path) next.delete(a);
+      return next;
+    });
+    setFocusTarget(id);
+  }, [people, treePeople, branchPerson, urlFocusHandled]);
 
   useEffect(() => {
     const syncFullscreen = () => {
@@ -186,6 +188,22 @@ export default function FamilyTree({
     return () => media.removeEventListener("change", syncHover);
   }, []);
 
+  // Keep a selected person or branch when switching languages and views.
+  useEffect(() => {
+    if (!urlFocusHandled || focusTarget || !people.length) return;
+    const url = new URL(location.href);
+    if (highlight && highlight !== branchTarget) url.searchParams.set("focus", highlight);
+    else url.searchParams.delete("focus");
+    if (branchPerson) url.searchParams.set("branch", branchPerson.id);
+    else url.searchParams.delete("branch");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".view-mode-toggle a, .lang-switch")) {
+      const dest = new URL(link.href);
+      dest.search = url.search;
+      link.href = dest.href;
+    }
+  }, [highlight, branchPerson, branchTarget, focusTarget, people.length, urlFocusHandled]);
+
   const focusPerson = (id: string) => {
     const path = revealPathOf(id, people);
     setCollapsed((prev) => {
@@ -201,7 +219,7 @@ export default function FamilyTree({
   // Center + highlight the focused node once the layout has revealed it.
   useEffect(() => {
     if (!focusTarget) return;
-    const el = containerRef.current;
+    const el = wheelTargetRef.current;
     if (!el) return;
     const n = layout.nodes.find((nd) => nd.person.id === focusTarget);
     if (!n) return; // path still expanding — re-runs when layout updates
@@ -220,12 +238,6 @@ export default function FamilyTree({
       });
     }
   }, [focusTarget, layout, setTransform]);
-
-  useEffect(() => {
-    if (!highlight) return;
-    const timer = setTimeout(() => setHighlight(null), 3000);
-    return () => clearTimeout(timer);
-  }, [highlight]);
 
   const toggle = useCallback((id: string) => {
     const node = layoutRef.current.nodes.find((n) => n.person.id === id);
@@ -280,19 +292,24 @@ export default function FamilyTree({
   const normalizedSearch = foldSearchText(searchQuery.trim());
   const searchResults = useMemo(() => {
     if (!normalizedSearch) return [];
-    return searchIndex
-      .filter(({ fields }) => fields.some((field) => field.includes(normalizedSearch)))
-      .slice(0, 20)
-      .map(({ person }) => person);
+    // A person's own name takes precedence over mentions in relatives’ descriptions.
+    const direct: TreeNodePerson[] = [];
+    const mentions: TreeNodePerson[] = [];
+    for (const { person, fields } of searchIndex) {
+      const index = fields.findIndex((field) => field.includes(normalizedSearch));
+      if (index < 0) continue;
+      (index < 3 ? direct : mentions).push(person);
+      if (direct.length === 20) break;
+    }
+    return direct.concat(mentions).slice(0, 20);
   }, [normalizedSearch, searchIndex]);
-  const selectFirstSearchResult = () => {
-    if (searchResults[0]) focusPerson(searchResults[0].id);
-  };
   const branchLabel = branchPerson
     ? labels.branchMode.replace("{name}", branchPerson.name)
     : "";
   const clearBranch = () => {
     clearBranchMode();
+    setHighlight(null);
+    setCollapsed(new Set(DEFAULT_COLLAPSED));
     setSearchQuery("");
   };
 
@@ -303,12 +320,15 @@ export default function FamilyTree({
       tabIndex={0}
       aria-label={labels.treeRegion}
       aria-describedby="tree-keyboard-help"
-      onKeyDown={onKeyDown}
+      onKeyDown={(event) => {
+        onKeyDown(event);
+        if (event.key === "0" && event.defaultPrevented) setHighlight(null);
+      }}
       onFocusCapture={(event) => {
         const card = event.target as Element;
         if (card.matches("foreignObject :focus-visible")) revealElement(card);
       }}
-      className="tree-shell relative w-full overflow-hidden rounded-lg border border-line bg-surface shadow-sm"
+      className="tree-shell"
     >
       <p id="tree-keyboard-help" className="sr-only">
         {labels.keyboardHelp}
@@ -326,53 +346,24 @@ export default function FamilyTree({
         </div>
       )}
 
-      <TreeSearch
-        labels={labels}
-        query={searchQuery}
-        normalizedQuery={normalizedSearch}
-        results={searchResults}
-        onQueryChange={setSearchQuery}
-        onFocusPerson={focusPerson}
-        onSelectFirst={selectFirstSearchResult}
-      />
-
-      <svg
-        ref={wheelTargetRef}
-        className="h-full w-full touch-none select-none"
-        style={{
-          cursor: isDragging ? "grabbing" : "grab",
-          opacity: ready ? 1 : 0,
-          transition: "opacity 0.25s ease",
-        }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onClickCapture={onClickCapture}
-      >
-        <g ref={sceneRef}>
-          <TreeEdges layout={layout} lineage={lineage} />
-          {layout.nodes.map((n) => (
-            <TreePersonCard
-              key={n.person.id}
-              node={n}
-              basePath={basePath}
-              livingLabel={labels.living}
-              detailLabels={detailLabels}
-              highlighted={highlight === n.person.id}
-              dim={nodeDim(n.person.id)}
-              onHoverChange={onCardHover}
-            />
-          ))}
-          <TreeToggles
-            toggles={layout.toggles}
-            showMoreLabel={labels.showMore}
-            collapseLabel={labels.collapseAll}
-            onToggle={toggle}
-          />
-        </g>
-      </svg>
-
+      <div className="tree-toolbar">
+        <TreeSearch
+          labels={labels}
+          query={searchQuery}
+          normalizedQuery={normalizedSearch}
+          results={searchResults}
+          onQueryChange={setSearchQuery}
+          onFocusPerson={focusPerson}
+        />
+        <TreeControls
+          labels={labels}
+          isFullscreen={isFullscreen}
+          canFullscreen={canFullscreen}
+          onExpandAll={expandAll}
+          onCollapseAll={collapseAll}
+          onToggleFullscreen={toggleFullscreen}
+        />
+      </div>
       {branchPerson && (
         <div className="tree-branch-banner">
           <span>{branchLabel}</span>
@@ -382,46 +373,73 @@ export default function FamilyTree({
         </div>
       )}
 
-      {/* Legend */}
-      <div className="tree-legend pointer-events-none absolute top-[7.35rem] left-4 flex flex-col gap-1.5 rounded-lg border border-line bg-surface/90 px-3 py-2 text-xs text-muted shadow-sm backdrop-blur">
-        <span className="flex items-center gap-2">
-          <span className="tree-legend-dot tree-legend-dot-female" />
-          {labels.female}
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="tree-legend-dot tree-legend-dot-male" />
-          {labels.male}
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          {labels.living}
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="tree-legend-dot tree-legend-dot-other" />
-          {labels.otherSurname}
-        </span>
+      <div className="tree-paper">
+        <svg
+          ref={wheelTargetRef}
+          className="tree-canvas"
+          style={{
+            cursor: isDragging ? "grabbing" : "grab",
+            opacity: ready ? 1 : 0,
+            transition: "opacity 0.25s ease",
+          }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onClickCapture={onClickCapture}
+        >
+          <g ref={sceneRef}>
+            <TreeEdges layout={layout} lineage={lineage} />
+            {layout.nodes.map((n) => (
+              <TreePersonCard
+                key={n.person.id}
+                node={n}
+                basePath={basePath}
+                livingLabel={labels.living}
+                detailLabels={detailLabels}
+                highlighted={(highlight ?? branchPerson?.id ?? "avdikadija") === n.person.id}
+                dim={nodeDim(n.person.id)}
+                onHoverChange={onCardHover}
+              />
+            ))}
+            <TreeToggles
+              toggles={layout.toggles}
+              showMoreLabel={labels.showMore}
+              collapseLabel={labels.collapse}
+              onToggle={toggle}
+            />
+          </g>
+        </svg>
       </div>
-
-      <TreeControls
-        labels={labels}
-        isFullscreen={isFullscreen}
-        canFullscreen={canFullscreen}
-        onExpandAll={expandAll}
-        onCollapseAll={collapseAll}
-        onToggleFullscreen={toggleFullscreen}
-      />
-
-      <TreeZoomControls
-        labels={labels}
-        onZoomIn={() => zoomBy(1.25)}
-        onZoomOut={() => zoomBy(0.8)}
-        onReset={fit}
-        onOverview={overview}
-      />
-
-      <p className="tree-hint pointer-events-none absolute bottom-4 left-4 text-xs text-muted">
-        {labels.hint}
-      </p>
+      <div className="tree-bottom">
+        <div className="tree-legend">
+          <span className="flex items-center gap-2">
+            <span className="tree-legend-dot tree-legend-dot-female" />
+            {labels.female}
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="tree-legend-dot tree-legend-dot-male" />
+            {labels.male}
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            {labels.living}
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="tree-legend-dot tree-legend-dot-other" />
+            {labels.otherSurname}
+          </span>
+        </div>
+        <p className="tree-hint">{labels.hint}</p>
+        <TreeZoomControls
+          labels={labels}
+          zoomLabelRef={zoomLabelRef}
+          onZoomIn={() => zoomBy(1.25)}
+          onZoomOut={() => zoomBy(0.8)}
+          onReset={() => { setHighlight(null); fit(); }}
+          onOverview={overview}
+        />
+      </div>
     </div>
   );
 }
@@ -446,10 +464,14 @@ const TreeEdges = memo(function TreeEdges({
 
   return (
     <>
+      {layout.toggles.map((toggle) => toggle.collapsed && toggle.couple && (
+        <path key={toggle.anchorId} d={`M${toggle.x},${toggle.y - BOX_H / 2} V${toggle.y}`}
+          stroke="var(--color-branch)" strokeWidth={2} />
+      ))}
       {layout.links.map((l, i) => (
         <path
           key={`l${i}`}
-          d={elbow(l.parentX, l.parentY, l.childX, l.childY)}
+          d={connectorPath(l)}
           fill="none"
           stroke="var(--color-branch)"
           strokeWidth={2}
@@ -536,7 +558,7 @@ const TreeToggles = memo(function TreeToggles({
                 data-tree-control
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => onToggle(tg.anchorId)}
-                className="pointer-events-auto flex whitespace-nowrap items-center gap-0.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted shadow-sm transition hover:border-accent hover:text-accent"
+                className="tree-toggle"
               >
                 {tg.collapsed ? moreLabel : "\u2212"}
               </button>
@@ -547,19 +569,3 @@ const TreeToggles = memo(function TreeToggles({
     </>
   );
 });
-
-/** Orthogonal parent→child connector with softly rounded corners. */
-function elbow(x1: number, y1: number, x2: number, y2: number): string {
-  const my = (y1 + y2) / 2;
-  if (Math.abs(x1 - x2) < 1) return `M${x1},${y1} V${y2}`;
-  const r = Math.min(14, Math.abs(x2 - x1) / 2, Math.abs(my - y1));
-  const dir = x2 > x1 ? 1 : -1;
-  return [
-    `M${x1},${y1}`,
-    `V${my - r}`,
-    `Q${x1},${my} ${x1 + dir * r},${my}`,
-    `H${x2 - dir * r}`,
-    `Q${x2},${my} ${x2},${my + r}`,
-    `V${y2}`,
-  ].join(" ");
-}

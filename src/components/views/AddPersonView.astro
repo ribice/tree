@@ -1,4 +1,5 @@
 ---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
 import { getPeople } from "../../lib/people";
 import { useTranslations, localize, type Locale } from "../../i18n/ui";
 
@@ -14,11 +15,8 @@ const action = localize("/thanks", lang);
 const opt = t("add.optional");
 ---
 
-<section class="mx-auto max-w-4xl px-5 py-12">
-  <div class="add-hero">
-    <h1>{t("add.title")}</h1>
-    <p>{t("add.intro")}</p>
-  </div>
+<section class="mx-auto max-w-4xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="edit" label={t("archive.name")} title={t("add.title")} description={t("add.intro")} foliage />
 
   <form
     name="add-person"
@@ -172,7 +170,7 @@ const opt = t("add.optional");
 
     <fieldset class="form-section">
       <legend class="form-section-head">
-        <span>{t("add.yourName")}</span>
+        <span>{t("add.contact")}</span>
       </legend>
       <div class="form-section-body">
         <div class="grid gap-5 sm:grid-cols-2">
@@ -204,9 +202,20 @@ const opt = t("add.optional");
   </form>
 </section>
 
-<script define:vars={{ correctionFor: t("add.correctionFor") }}>
+<script define:vars={{ correctionFor: t("add.correctionFor"), heading: t("add.heading"), intro: t("add.correctionIntro") }}>
   // Profile pages link here with ?about=<name> to suggest a correction.
-  const about = new URLSearchParams(location.search).get("about");
+  const params = new URLSearchParams(location.search);
+  const about = params.get("about")?.trim();
+  const profile = params.get("profile");
+  if (about) {
+    document.querySelector(".archive-heading h1").textContent = heading;
+    document.querySelector(".archive-heading p").textContent = intro;
+    const nameField = document.getElementById("name");
+    if (!nameField.value) nameField.value = about;
+  }
   const notes = document.getElementById("sourceNotes");
-  if (about && notes && !notes.value) notes.value = `${correctionFor}: ${about}\n`;
+  if (about && notes && !notes.value) {
+    const record = profile && /^[a-z0-9-]+$/.test(profile) ? ` (${profile})` : "";
+    notes.value = `${correctionFor}: ${about}${record}\n`;
+  }
 </script>
