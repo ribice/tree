@@ -41,6 +41,7 @@ const peoplePath = localize(isExtendedProfile ? "/extended/people" : "/people", 
 const span = lifespan(person, lang);
 const { data } = person;
 const living = isLiving(person);
+const nickname = data.nickname && !data.name.includes(data.nickname) ? data.nickname : undefined;
 
 // Age at death — only for deceased with known, non-estimated dates.
 const parseDMY = (s?: string) => {
@@ -93,6 +94,7 @@ const miniMapGroups = [
       label: group.label,
       total: group.people.length,
       visibleItems: visiblePeople.map((p) => ({ p })),
+      overflow: group.people.slice(relativeLimit),
       remaining: Math.max(group.people.length - visiblePeople.length, 0),
     };
   })
@@ -135,10 +137,10 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
               }
             </div>
             {
-              (data.maidenName || data.nickname) && (
+              (data.maidenName || nickname) && (
                 <div class="profile-name-notes">
                   {data.maidenName && <p>{t("person.nee")} {data.maidenName}</p>}
-                  {data.nickname && <p>“{data.nickname}”</p>}
+                  {nickname && <p>“{nickname}”</p>}
                 </div>
               )
             }
@@ -204,9 +206,18 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
                     {
                       group.remaining > 0 && (
                         <li>
-                          <span class="profile-mini-overflow">
-                            {t("tree.showMore", { n: group.remaining })}
-                          </span>
+                          <details>
+                            <summary class="profile-mini-overflow">
+                              {t("tree.showMore", { n: group.remaining })}
+                            </summary>
+                            <ul>
+                              {group.overflow.map((rel) => (
+                                <li>
+                                  <PersonMiniCard person={rel} href={`${peoplePath}/${rel.id}`} />
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
                         </li>
                       )
                     }

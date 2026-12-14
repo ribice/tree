@@ -7,24 +7,11 @@
   gap: 1rem;
 }
 
-.stats-hero {
+.chart-panel, .stats-insight-card {
+  min-width: 0;
   border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-gold), transparent 82%), transparent 48%),
-    color-mix(in oklch, var(--color-surface) 90%, var(--color-paper));
-  padding: 1.25rem;
-  box-shadow: 0 14px 32px color-mix(in oklch, var(--color-ink), transparent 93%);
-}
-
-.chart-panel {
-  border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(180deg, color-mix(in oklch, var(--color-surface), transparent 4%), color-mix(in oklch, var(--color-surface), var(--color-paper) 12%));
-  box-shadow:
-    0 1px 0 color-mix(in oklch, var(--color-surface), transparent 16%) inset,
-    0 14px 30px color-mix(in oklch, var(--color-ink), transparent 93%);
+  border-radius: 0.65rem;
+  background: var(--color-surface);
 }
 
 .stats-insight-grid {
@@ -32,22 +19,11 @@
   gap: 1rem;
 }
 
-.stats-insight-card {
-  min-width: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(180deg, color-mix(in oklch, var(--color-surface), transparent 4%), color-mix(in oklch, var(--color-surface), var(--color-paper) 12%));
-  padding: 1rem;
-  box-shadow:
-    0 1px 0 color-mix(in oklch, var(--color-surface), transparent 16%) inset,
-    0 14px 30px color-mix(in oklch, var(--color-ink), transparent 93%);
-}
+.stats-insight-card { padding: 1.25rem; }
 
 .stats-insight-card h2 {
   color: var(--color-ink);
-  font-size: 1rem;
-  font-weight: 780;
+  font: 550 1.2rem var(--font-serif);
 }
 
 .stats-insight-card ul {

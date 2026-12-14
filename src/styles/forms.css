@@ -1,23 +1,8 @@
-.add-hero {
-  min-width: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-accent-soft), transparent 16%), transparent 58%),
-    linear-gradient(180deg, color-mix(in oklch, var(--color-gold), transparent 90%), transparent 70%),
-    color-mix(in oklch, var(--color-surface) 92%, var(--color-paper));
-  padding: 1.25rem;
-  box-shadow:
-    0 1px 0 color-mix(in oklch, var(--color-surface), transparent 16%) inset,
-    0 14px 32px color-mix(in oklch, var(--color-ink), transparent 93%);
-}
-
 .add-hero h1 {
-  margin-top: 0.35rem;
   color: var(--color-ink);
-  font-size: clamp(2rem, 7vw, 3.4rem);
-  font-weight: 820;
-  line-height: 1;
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 550;
+  line-height: 1.15;
 }
 
 .add-hero p:not(.eyebrow) {
@@ -43,7 +28,7 @@
 
 .form-section {
   min-width: 0;
-  border: 1px solid color-mix(in oklch, var(--color-line), transparent 14%);
+  border: 0;
   border-radius: 0.5rem;
   background: color-mix(in oklch, var(--color-surface) 76%, transparent);
   padding: 0.9rem;
@@ -58,10 +43,7 @@
   gap: 0.8rem;
   padding: 0 0.15rem 0.75rem;
   color: var(--color-ink);
-  font-size: 0.82rem;
-  font-weight: 820;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 550 1.3rem var(--font-serif);
 }
 
 .form-section-head small {

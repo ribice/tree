@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { revealPathOf } from "../src/components/tree/relationships";
+import { descendantsOf, revealPathOf } from "../src/components/tree/relationships";
 import type { TreeNodePerson } from "../src/lib/people";
 
 const person = (id: string, parents: string[] = [], spouses: string[] = []) =>
@@ -19,5 +19,19 @@ describe("revealPathOf", () => {
 
   it("opens the line of a parent's partner, who anchors the family unit", () => {
     expect(revealPathOf("child", people).sort()).toEqual(["anchor", "root", "spouse"]);
+  });
+});
+
+describe("descendantsOf", () => {
+  it("counts shared descendants once and keeps sibling order", () => {
+    const people = [
+      person("a"),
+      person("b", ["a"]),
+      person("c", ["a"]),
+      person("d", ["b", "c"]),
+      person("other"),
+    ];
+    expect(descendantsOf("a", people)).toEqual(["b", "d", "c"]);
+    expect(descendantsOf("other", people)).toEqual([]);
   });
 });

@@ -8,6 +8,7 @@ interface TreeControlsLabels {
   zoomIn: string;
   zoomOut: string;
   reset: string;
+  overview: string;
 }
 
 interface TreeControlsProps {
@@ -24,6 +25,7 @@ interface TreeZoomControlsProps {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onReset: () => void;
+  onOverview: () => void;
 }
 
 export function TreeControls({
@@ -52,6 +54,7 @@ export function TreeZoomControls({
   onZoomIn,
   onZoomOut,
   onReset,
+  onOverview,
 }: TreeZoomControlsProps) {
   return (
     <div className="absolute right-4 bottom-4 flex flex-col gap-1.5">
@@ -62,6 +65,9 @@ export function TreeZoomControls({
         <Icon path="M5 12h14" />
       </ControlButton>
       <ControlButton label={labels.reset} onClick={onReset}>
+        <Icon path="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 12h.01" />
+      </ControlButton>
+      <ControlButton label={labels.overview} onClick={onOverview}>
         <Icon path="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
       </ControlButton>
     </div>

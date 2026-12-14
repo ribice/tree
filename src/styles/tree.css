@@ -1,23 +1,50 @@
-.tree-topper {
-  position: relative;
+.tree-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
-.tree-topper {
-  border-bottom: 1px solid color-mix(in oklch, var(--color-line), transparent 20%);
+.tree-shell {
+  background-color: #f5f6ee;
+  background-image: radial-gradient(#d0d7c8 1px, transparent 1px);
+  background-size: 20px 20px;
 }
+
+.tree-person-card {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tree-person-avatar { font-family: var(--font-serif); }
+
+.tree-hint {
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--color-line);
+}
+
+.tree-person-card.ring-2 {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tree-controls button, .tree-shell button { cursor: pointer; }
 
 .tree-search-panel {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  z-index: 4;
+  z-index: 6;
   width: min(22rem, calc(100% - 2rem));
   border: 1px solid var(--color-line);
   border-radius: 0.5rem;
-  background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+  background: var(--color-surface);
   padding: 0.7rem;
   box-shadow: 0 16px 32px color-mix(in oklch, var(--color-ink), transparent 90%);
-  backdrop-filter: blur(14px);
+
 }
 
 .tree-search-label {
@@ -143,9 +170,9 @@
   z-index: 5;
   border: 1px solid var(--color-line);
   border-radius: 0.5rem;
-  background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+  background: var(--color-surface);
   box-shadow: 0 14px 30px color-mix(in oklch, var(--color-ink), transparent 91%);
-  backdrop-filter: blur(14px);
+
 }
 
 .tree-loading {
@@ -196,19 +223,9 @@
     0 18px 40px color-mix(in oklch, var(--color-ink), transparent 91%);
 }
 
-.tree-person-card.tree-person-female {
-  border-color: color-mix(in oklch, var(--color-female), var(--color-line) 62%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-female-soft), transparent 7%), transparent 56%),
-    var(--color-surface);
-}
-
-.tree-person-card.tree-person-male {
-  border-color: color-mix(in oklch, var(--color-male), var(--color-line) 62%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-male-soft), transparent 7%), transparent 56%),
-    var(--color-surface);
-}
+.tree-person-card.tree-person-female { border-color: #caa5a8; }
+.tree-person-card.tree-person-male { border-color: #a5bcba; }
+.tree-person-card:hover { border-color: var(--color-accent); }
 
 .tree-person-avatar.tree-person-female {
   background: var(--color-female-soft);
@@ -227,22 +244,6 @@
   box-shadow:
     inset 3px 0 0 color-mix(in oklch, var(--color-gold), transparent 28%),
     0 1px 2px color-mix(in oklch, var(--color-ink), transparent 94%);
-}
-
-.tree-person-card.tree-person-married-in.tree-person-female {
-  border-color: color-mix(in oklch, var(--color-female), var(--color-gold) 46%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-female-soft), var(--color-paper) 32%), transparent 54%),
-    linear-gradient(180deg, color-mix(in oklch, var(--color-gold), transparent 92%), transparent 72%),
-    var(--color-surface);
-}
-
-.tree-person-card.tree-person-married-in.tree-person-male {
-  border-color: color-mix(in oklch, var(--color-male), var(--color-gold) 44%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-male-soft), var(--color-paper) 34%), transparent 54%),
-    linear-gradient(180deg, color-mix(in oklch, var(--color-gold), transparent 92%), transparent 72%),
-    var(--color-surface);
 }
 
 .tree-person-avatar.tree-person-married-in.tree-person-female {
@@ -311,7 +312,16 @@
   border-radius: 0;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 1080px) {
+  .tree-subtitle { display: none; }
+}
+@media (max-width: 760px) {
+  .tree-actions { gap: 0.5rem; }
+  .tree-actions a { font-size: 0.8rem; padding: 0.6rem; min-width: 0; }
+  .tree-actions .button-secondary { border: 0; padding-inline: 0; background: transparent; }
+  .tree-actions { justify-content: space-between; }
+  .tree-topper { gap: 0.75rem; }
+
   .tree-topper .eyebrow,
   .tree-subtitle {
     display: none;
@@ -370,7 +380,7 @@
   }
 
   .tree-branch-banner {
-    top: 6.8rem;
+    top: 7.9rem;
     right: 0.75rem;
     bottom: auto;
     left: 0.75rem;

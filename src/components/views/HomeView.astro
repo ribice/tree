@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import landscape from "../../assets/jezero.webp";
+import Icon from "../ui/Icon.astro";
 import Avatar from "../Avatar.astro";
 import {
   getPeople,
@@ -6,7 +9,7 @@ import {
   lifespan,
   initials,
   birthYear,
-  generation,
+  generationLookup,
 } from "../../lib/people";
 import { bloodlineIds } from "../../lib/family-membership";
 import { displayTaglineFor } from "../../lib/display";
@@ -21,6 +24,7 @@ const t = useTranslations(lang);
 const people = await getPeople();
 const extendedPeople = await getPeople("extended");
 const translations = await getTranslations();
+const generation = generationLookup(people);
 const peopleById = new Map(people.map((p) => [p.id, p]));
 const lineageIds = [
   "enes-predak",
@@ -45,7 +49,7 @@ const oldest = byYearAsc.filter((p) => birthYear(p) !== null).slice(0, 4);
 const youngest = [...people]
   .sort(
     (a, b) =>
-      generation(b, people) - generation(a, people) ||
+      generation(b) - generation(a) ||
       (birthYear(b) ?? 0) - (birthYear(a) ?? 0),
   )
   .slice(0, 4);
@@ -62,14 +66,10 @@ const years = people
   .map(Number);
 const minYear = Math.min(...years);
 const maxYear = Math.max(...years);
-const generationCount = Math.max(...people.map((p) => generation(p, people)));
+const generationCount = Math.max(...people.map((p) => generation(p)));
 const recordedYears = maxYear - minYear + 1;
 const extendedPeopleCount = extendedPeople.length;
 const bloodlineCount = bloodlineIds(extendedPeople).size;
-
-const heroPeople = [...lineage.slice(0, 3), ...lineage.slice(-2)].filter(
-  (person, index, arr) => arr.findIndex((p) => p.id === person.id) === index,
-);
 
 const rows = [
   { title: t("home.oldest"), people: oldest },
@@ -77,121 +77,110 @@ const rows = [
 ];
 
 const stats = [
-  { value: String(bloodlineCount), label: t("stats.bloodline") },
-  { value: String(extendedPeopleCount), label: t("home.statExtendedPeople") },
-  { value: String(generationCount), label: t("home.statGenerations") },
-  { value: String(recordedYears), label: t("home.statYears") },
-];
+  { icon: "people", value: String(bloodlineCount), label: t("stats.bloodline") },
+  { icon: "family", value: String(extendedPeopleCount), label: t("home.statExtendedPeople") },
+  { icon: "tree", value: String(generationCount), label: t("home.statGenerations") },
+  { icon: "calendar", value: String(recordedYears), label: t("home.statYears") },
+] as const;
 ---
 
 <section class="heritage-band">
-  <div class="home-hero-grid relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pt-16 pb-12 sm:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
-    <div class="home-hero-main min-w-0">
-      <p class="eyebrow">{t("home.kicker")}</p>
-      <h1
-        class="mt-4 max-w-4xl text-4xl font-semibold text-balance text-ink sm:text-6xl"
-      >
-        {t("home.title")}
-      </h1>
-      <p class="mt-5 max-w-3xl text-lg leading-8 text-pretty text-muted sm:text-xl">
-        {t("home.intro")}
-      </p>
-      <div class="home-actions mt-8">
+  <div class="home-hero-grid mx-auto grid max-w-6xl px-5 lg:items-start">
+    <div class="home-hero-main">
+      <p class="eyebrow"><Icon name="pin" size={16} />{t("home.kicker")}</p>
+      <h1>{t("home.title")}</h1>
+      <p class="home-intro">{t("home.intro")}</p>
+      <div class="home-actions">
         <a href={treePath} class="button-primary">
-          {t("home.ctaTree")} →
+          <Icon name="tree" size={20} />
+          {t("home.ctaTree")}
+          <Icon name="right" />
         </a>
         <a href={peoplePath} class="button-secondary">
+          <Icon name="book" size={19} />
           {t("home.ctaDirectory")}
         </a>
       </div>
-
-      <dl class="home-stat-strip">
-        {
-          stats.map((s) => (
-            <div class="home-stat-card">
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
+    <Image
+      class="home-landscape"
+      src={landscape}
+      alt=""
+      widths={[560, 880, 1120, 1440, 1774]}
+      sizes="(max-width: 767px) 112vw, (max-width: 1468px) 73vw, 1072px"
+      format="avif"
+      quality={53}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
 
-    <div class="family-ledger">
-      <div class="family-ledger-head">
-        <p>{t("home.timeline")}</p>
-        <h2>{t("site.short")}</h2>
-        <span>{minYear}–{maxYear}</span>
-      </div>
-
-      <div class="family-ledger-list">
-        {
-          heroPeople.map((p) => (
-            <a
-              href={`${peoplePath}/${p.id}`}
-              class="family-ledger-person"
-              data-sex={p.data.sex}
-            >
-              <Avatar
-                name={p.data.name}
-                photo={p.data.photo}
-                initials={initials(p.data.name)}
-                sex={p.data.sex}
-                size="xs"
-              />
-              <span>
-                <strong>{p.data.name}</strong>
-                <small>{lifespan(p, lang)}</small>
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-
-    <div class="lineage-panel lg:col-span-2">
-      <div class="lineage-intro">
-        <div>
-          <p class="eyebrow">{t("home.lineageKicker")}</p>
-          <h2>{t("home.timeline")}</h2>
+  <div class="home-summary">
+    <dl class="home-stat-strip mx-auto max-w-6xl px-5">
+      {stats.map((s) => (
+        <div class="home-stat-card">
+          <dt>{s.label}</dt>
+          <dd><Icon name={s.icon} size={31} /> {s.value}</dd>
         </div>
-        <p>{t("home.lineageBody")}</p>
-      </div>
-      <ol class="lineage-track" style={`--lineage-count: ${lineage.length}`}>
-        {
-          lineage.map((p, index) => (
-            <li class="lineage-item">
-              <a
-                href={`${peoplePath}/${p.id}`}
-                class="lineage-card"
-                data-sex={p.data.sex}
-              >
-                <span class="lineage-card-head">
-                  <span class="lineage-step">
-                    {t("home.lineageStep", { n: index + 1 })}
-                  </span>
-                  <Avatar
-                    name={p.data.name}
-                    photo={p.data.photo}
-                    initials={initials(p.data.name)}
-                    sex={p.data.sex}
-                    size="xs"
-                  />
-                </span>
-                <span class="lineage-card-name">{p.data.name}</span>
-                <span class="lineage-card-meta">
-                  {[lifespan(p, lang), displayTaglineFor(p, people, translations, lang)]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+      ))}
+    </dl>
   </div>
 </section>
+
+<section class="lineage-panel mx-auto max-w-6xl px-5" aria-labelledby="timeline-heading">
+  <div class="lineage-intro">
+    <div>
+      <p class="eyebrow">{t("home.lineageKicker")}</p>
+      <h2 id="timeline-heading">{t("home.timeline")}</h2>
+    </div>
+    <div class="lineage-controls" hidden>
+      <button type="button" aria-label={t("home.previous")} aria-controls="lineage" disabled>
+        <Icon name="left" size={20} />
+      </button>
+      <button type="button" aria-label={t("home.next")} aria-controls="lineage">
+        <Icon name="right" size={20} />
+      </button>
+    </div>
+  </div>
+  <ol class="lineage-track" id="lineage">
+    {lineage.map((p, index) => (
+      <li class="lineage-item">
+        <a href={`${peoplePath}/${p.id}`} class="lineage-card">
+          <span class="lineage-step">{t("home.lineageStep", { n: index + 1 })}</span>
+          <span class="lineage-card-name">{p.data.name}</span>
+          <span class="lineage-dates">{lifespan(p, lang)}</span>
+          <span class="lineage-card-meta">{displayTaglineFor(p, people, translations, lang)}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="lineage-caption">{t("home.lineageBody")}</p>
+</section>
+
+<script>
+  const track = document.getElementById("lineage")!;
+  const controls = document.querySelector<HTMLElement>(".lineage-controls")!;
+  const previous = controls.querySelector("button:first-child") as HTMLButtonElement;
+  const next = controls.querySelector("button:last-child") as HTMLButtonElement;
+  function syncControls() {
+    controls.hidden = track.scrollWidth <= track.clientWidth;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
+  function advance(direction: number) {
+    if (track.children.length < 2) return;
+    const width = track.children[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).columnGap);
+    const step = width + gap;
+    const visible = Math.max(1, Math.floor((track.clientWidth + gap + 1) / step));
+    track.scrollBy({ left: direction * step * visible });
+  }
+  previous.addEventListener("click", () => advance(-1));
+  next.addEventListener("click", () => advance(1));
+  track.addEventListener("scroll", syncControls, { passive: true });
+  new ResizeObserver(syncControls).observe(track);
+  syncControls();
+</script>
 
 <section class="mx-auto max-w-6xl px-5 py-12">
   <div class="home-about">
@@ -222,7 +211,6 @@ const stats = [
           <h2>
             {row.title}
           </h2>
-          <span aria-hidden="true" />
         </div>
         <ul class="home-person-list">
           {row.people.map((p) => (

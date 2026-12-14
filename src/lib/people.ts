@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { Locale } from "../i18n/ui";
+import { thumbnail } from "./thumbnail";
 import { displayTaglineFor } from "./display";
 import {
   filterPeopleForView,
@@ -115,7 +116,7 @@ function byBirth(a: Person, b: Person): number {
  * against their oldest traceable ancestor even when a married-in parent with no
  * ancestry here is listed first — e.g. a child of [married-in father, Ribić
  * mother] is placed by the mother's line, not stranded near the root. */
-export function generation(p: Person, people: Person[]): number {
+export function generationLookup(people: Person[]) {
   const byId = indexById(people);
   const memo = new Map<string, number>();
   const depthOf = (person: Person, seen: Set<string>): number => {
@@ -132,7 +133,7 @@ export function generation(p: Person, people: Person[]): number {
     memo.set(person.id, depth);
     return depth;
   };
-  return depthOf(p, new Set());
+  return (p: Person) => depthOf(p, new Set());
 }
 
 /** Best-effort numeric birth year for sorting ("c. 1890" -> 1890). */
@@ -180,7 +181,7 @@ export function toTreeData(
   locale: Locale,
 ): TreeNodePerson[] {
   const visibleIds = new Set(people.map((p) => p.id));
-  const treeNameFor = (person: Person) =>
+  const treeNameFor = (person: Pick<Person, "data">) =>
     treeDisplayName(person.data.name, person.data.maidenName);
 
   return people.map((p) => {
@@ -197,7 +198,7 @@ export function toTreeData(
       birthDate: p.data.born ? publicDate(p.data.born, living) : undefined,
       deathDate: p.data.died ? publicDate(p.data.died, false) : undefined,
       birthplace: p.data.birthplace,
-      photo: p.data.photo,
+      photo: p.data.photo && thumbnail(p.data.photo),
       initials: initials(p.data.name),
       living,
       ribicFamily: isRibicFamilyMember(p),

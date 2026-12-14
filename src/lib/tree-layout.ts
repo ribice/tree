@@ -91,10 +91,19 @@ function yearOf(p: TreeNodePerson): number {
 function buildForest(people: TreeNodePerson[], collapsed: Set<string>): Unit[] {
   const byId = new Map(people.map((p) => [p.id, p]));
   const visited = new Set<string>();
-  const childrenOf = (id: string) =>
-    people
-      .filter((p) => p.parents.includes(id))
-      .sort((a, b) => yearOf(a) - yearOf(b));
+  // Each root count and each branch traversal looks up children repeatedly.
+  const childrenByParent = new Map<string, TreeNodePerson[]>();
+  for (const person of people) {
+    for (const id of new Set(person.parents)) {
+      const children = childrenByParent.get(id) ?? [];
+      children.push(person);
+      childrenByParent.set(id, children);
+    }
+  }
+  for (const children of childrenByParent.values()) {
+    children.sort((a, b) => yearOf(a) - yearOf(b));
+  }
+  const childrenOf = (id: string) => childrenByParent.get(id) ?? [];
 
   const pickSpouse = (person: TreeNodePerson): TreeNodePerson | undefined => {
     for (const sid of person.spouses) {

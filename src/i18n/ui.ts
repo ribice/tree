@@ -26,6 +26,7 @@ export const ui = {
       "Pregled nepotpunih i sumnjivih podataka u porodičnom stablu Ribića – Kifića.",
 
     "nav.home": "Početna",
+    "nav.stats": "Brojke",
     "nav.tree": "Stablo",
     "nav.directory": "Imenik",
     "nav.add": "Dodaj osobu",
@@ -75,12 +76,14 @@ export const ui = {
       "Poruka je poslana putem Netlify forme. Pregledat ćemo podatke i uvrstiti ih u stablo nakon provjere.",
 
     "home.eyebrow": "{n} Ribića i Kifića — i raste",
-    "home.kicker": "Porodična arhiva Ribić – Kifić",
+    "home.kicker": "Jezero, Bosna i Hercegovina",
+    "home.previous": "Prethodna koljena",
+    "home.next": "Sljedeća koljena",
     "home.title": "Stablo Rasima Ribića – Kifića",
     "home.intro":
-      "Živi zapis o tome ko smo i odakle smo — od jezerskog kadije Avdikadije do danas, koji svi zajedno pišemo i dopunjavamo.",
+      "Otkrijte priče i veze porodice Ribić – Kifić, od jezerskog kadije Avdikadije do današnjih generacija.",
     "home.ctaTree": "Otvori stablo",
-    "home.ctaDirectory": "Pregledaj sve članove",
+    "home.ctaDirectory": "Imenik članova",
     "home.oldest": "Najstariji preci",
     "home.recent": "Najmlađa generacija",
     "home.timeline": "Loza kroz vrijeme",
@@ -98,10 +101,10 @@ export const ui = {
       "Ako znaš nešto što mi ne znamo — datum, priču, rođaka kojeg smo propustili — najlakše je popuniti formu Dodaj osobu. Pregledat ćemo i uvrstiti u stablo.",
     "home.aboutP4": "Cijelo stablo i svi podaci dostupni su otvoreno na GitHubu.",
     "home.statCorePeople": "Ribić/Kifić članova",
-    "home.statExtendedPeople": "osoba u proširenom stablu",
+    "home.statExtendedPeople": "U proširenom stablu",
     "home.statPeople": "članova",
-    "home.statGenerations": "koljena",
-    "home.statYears": "godina zapisa",
+    "home.statGenerations": "Koljena",
+    "home.statYears": "Godina zapisa",
 
     "tree.title": "Porodično stablo",
     "tree.subtitle":
@@ -110,6 +113,7 @@ export const ui = {
     "tree.zoomIn": "Uvećaj",
     "tree.zoomOut": "Umanji",
     "tree.reset": "Vrati prikaz",
+    "tree.overview": "Prikaži cijelo stablo",
     "tree.fullscreen": "Cijeli ekran",
     "tree.exitFullscreen": "Izađi iz cijelog ekrana",
     "tree.expandAll": "Proširi sve",
@@ -250,6 +254,7 @@ export const ui = {
       "A review of incomplete and suspicious data in the Ribić – Kifić family tree.",
 
     "nav.home": "Home",
+    "nav.stats": "Statistics",
     "nav.tree": "Tree",
     "nav.directory": "Directory",
     "nav.add": "Add a person",
@@ -299,10 +304,12 @@ export const ui = {
       "The message was submitted through Netlify Forms. We will review the details and add them to the tree after checking them.",
 
     "home.eyebrow": "{n} Ribićs and Kifićs — and growing",
-    "home.kicker": "The Ribić – Kifić family archive",
+    "home.kicker": "Jezero, Bosnia and Herzegovina",
+    "home.previous": "Previous generations",
+    "home.next": "Next generations",
     "home.title": "The Ribić – Kifić Family Tree",
     "home.intro":
-      "A living record of who we are and where we come from — from Avdo “Avdikadija”, the kadi of Jezero, down to today — written and kept up to date by all of us.",
+      "Discover the stories and connections of the Ribić – Kifić family, from Avdikadija, the kadi of Jezero, to the present day.",
     "home.ctaTree": "Open the tree",
     "home.ctaDirectory": "Browse everyone",
     "home.oldest": "Oldest ancestors",
@@ -322,10 +329,10 @@ export const ui = {
       "If you know something we do not — a date, a story, or a relative we missed — the easiest path is the Add a person form. We will review it and add it to the tree.",
     "home.aboutP4": "The full tree and all data are openly available on GitHub.",
     "home.statCorePeople": "Ribić/Kifić relatives",
-    "home.statExtendedPeople": "people in extended tree",
+    "home.statExtendedPeople": "In the extended tree",
     "home.statPeople": "relatives",
-    "home.statGenerations": "generations",
-    "home.statYears": "years recorded",
+    "home.statGenerations": "Generations",
+    "home.statYears": "Years recorded",
 
     "tree.title": "Family tree",
     "tree.subtitle":
@@ -334,6 +341,7 @@ export const ui = {
     "tree.zoomIn": "Zoom in",
     "tree.zoomOut": "Zoom out",
     "tree.reset": "Reset view",
+    "tree.overview": "Fit entire tree",
     "tree.fullscreen": "Full screen",
     "tree.exitFullscreen": "Exit full screen",
     "tree.expandAll": "Expand all",

@@ -5,7 +5,7 @@ import {
   getAllPeople,
   bloodlineIds,
   birthYear,
-  generation,
+  generationLookup,
   isLiving,
   type PeopleView,
 } from "../../lib/people";
@@ -21,6 +21,7 @@ const { lang, view = "core" } = Astro.props;
 const t = useTranslations(lang);
 
 const people = await getPeople(view);
+const generation = generationLookup(people);
 const qualityGroups = collectDataQuality(people);
 const dataIssueCount = qualityGroups.reduce((sum, group) => sum + group.issues.length, 0);
 
@@ -34,7 +35,7 @@ for (const p of people) {
 const minYear = years.length ? Math.min(...years) : null;
 const maxYear = years.length ? Math.max(...years) : null;
 
-const generations = Math.max(...people.map((p) => generation(p, people)));
+const generations = Math.max(...people.map((p) => generation(p)));
 const livingCount = people.filter((p) => isLiving(p)).length;
 
 // Blood Ribić/Kifić count — whole family, independent of the active view.
@@ -91,7 +92,7 @@ const completenessCards = [
 
 const generationMap = new Map<number, number>();
 for (const person of people) {
-  const gen = generation(person, people);
+  const gen = generation(person);
   generationMap.set(gen, (generationMap.get(gen) ?? 0) + 1);
 }
 const generationRows = [...generationMap.entries()]

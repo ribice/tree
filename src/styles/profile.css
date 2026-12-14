@@ -67,39 +67,13 @@
   align-content: start;
 }
 
-/* Inside the hero the groups blend in — only the person pills keep a card. */
-.profile-hero-relatives .family-mini-map-group {
-  border: none;
-  background: none;
-  padding: 0;
-}
+.family-mini-map-group { min-width: 0; }
 
 .profile-hero {
-  position: relative;
-  overflow: visible;
   border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-accent-soft), transparent 18%), transparent 62%),
-    linear-gradient(180deg, var(--color-surface), color-mix(in oklch, var(--color-surface), var(--color-paper) 16%));
-  padding: 1.35rem;
-  box-shadow:
-    0 1px 0 color-mix(in oklch, var(--color-surface), transparent 15%) inset,
-    0 18px 38px color-mix(in oklch, var(--color-ink), transparent 91%);
-}
-
-.profile-hero[data-sex="f"] {
-  border-color: color-mix(in oklch, var(--color-female), var(--color-line) 66%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-female-soft), transparent 16%), transparent 62%),
-    linear-gradient(180deg, var(--color-surface), color-mix(in oklch, var(--color-surface), var(--color-paper) 16%));
-}
-
-.profile-hero[data-sex="m"] {
-  border-color: color-mix(in oklch, var(--color-male), var(--color-line) 66%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-male-soft), transparent 16%), transparent 62%),
-    linear-gradient(180deg, var(--color-surface), color-mix(in oklch, var(--color-surface), var(--color-paper) 16%));
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .profile-hero-main {
@@ -113,24 +87,9 @@
 
 .profile-avatar {
   align-self: flex-start;
-  margin-left: 0;
-  box-shadow:
-    0 0 0 0.4rem var(--color-surface),
-    0 16px 30px color-mix(in oklch, var(--color-ink), transparent 86%);
-}
-
-.profile-avatar[data-sex="m"] {
-  box-shadow:
-    0 0 0 0.28rem var(--color-surface),
-    0 0 0 0.55rem color-mix(in oklch, var(--color-male), var(--color-surface) 35%),
-    0 16px 30px color-mix(in oklch, var(--color-ink), transparent 86%);
-}
-
-.profile-avatar[data-sex="f"] {
-  box-shadow:
-    0 0 0 0.28rem var(--color-surface),
-    0 0 0 0.55rem color-mix(in oklch, var(--color-female), var(--color-surface) 35%),
-    0 16px 30px color-mix(in oklch, var(--color-ink), transparent 86%);
+  width: 7rem;
+  height: 7rem;
+  box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 5px var(--color-line);
 }
 
 .profile-identity {
@@ -154,8 +113,8 @@
 .profile-name {
   color: var(--color-ink);
   font-size: 2.15rem;
-  font-weight: 780;
-  line-height: 1.05;
+  font-weight: 550;
+  line-height: 1.13;
   overflow-wrap: anywhere;
 }
 
@@ -190,7 +149,7 @@
 
 .profile-tagline {
   color: var(--color-accent);
-  font-weight: 720;
+  font-weight: 600;
   line-height: 1.45;
 }
 
@@ -214,56 +173,6 @@
   border: 1px solid color-mix(in oklch, var(--color-line), transparent 12%);
   background: color-mix(in oklch, var(--color-surface) 72%, transparent);
   color: var(--color-muted);
-}
-
-.family-mini-map {
-  min-width: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-gold), transparent 86%), transparent 52%),
-    color-mix(in oklch, var(--color-surface) 90%, var(--color-paper));
-  padding: 1rem;
-  box-shadow:
-    0 1px 0 color-mix(in oklch, var(--color-surface), transparent 16%) inset,
-    0 14px 30px color-mix(in oklch, var(--color-ink), transparent 93%);
-}
-
-.family-mini-map-head {
-  display: flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-
-.family-mini-map-head h2 {
-  margin-top: 0.25rem;
-  color: var(--color-ink);
-  font-size: 1.45rem;
-  font-weight: 780;
-}
-
-.family-mini-map-head a {
-  color: var(--color-accent);
-  font-size: 0.9rem;
-  font-weight: 760;
-}
-
-.family-mini-map-grid {
-  display: grid;
-  gap: 0.8rem;
-  margin-top: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-}
-
-.family-mini-map-group {
-  min-width: 0;
-  border: 1px solid color-mix(in oklch, var(--color-line), transparent 14%);
-  border-radius: 0.5rem;
-  background: color-mix(in oklch, var(--color-surface) 76%, transparent);
-  padding: 0.75rem;
 }
 
 .family-mini-map-group h3 {
@@ -330,6 +239,7 @@
 }
 
 .profile-mini-overflow {
+  cursor: pointer;
   display: inline-flex;
   width: 100%;
   align-items: center;
@@ -377,18 +287,18 @@ a.family-mini-card:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
 }
 
 .profile-action {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 999px;
+  border-radius: 0.5rem;
   border: 1px solid transparent;
   padding: 0.5rem 1.05rem;
   font-size: 0.9rem;
-  font-weight: 720;
+  font-weight: 600;
   background: var(--color-accent);
   color: var(--color-surface);
   transition:
@@ -414,29 +324,15 @@ a.family-mini-card:hover {
 }
 
 .profile-bio-section {
-  max-width: 54rem;
+  max-width: 46rem;
+  margin-inline: auto;
   border-top: 1px solid color-mix(in oklch, var(--color-line), transparent 10%);
   padding-top: 1.5rem;
 }
 
 .profile-bio-section .prose {
   color: var(--color-ink);
-  font-size: 1.03rem;
-  line-height: 1.75;
-}
-
-.family-mini-card[data-sex="f"] {
-  border-color: color-mix(in oklch, var(--color-female), var(--color-line) 70%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-female-soft), transparent 6%), transparent 52%),
-    var(--color-surface);
-}
-
-.family-mini-card[data-sex="m"] {
-  border-color: color-mix(in oklch, var(--color-male), var(--color-line) 70%);
-  background:
-    linear-gradient(90deg, color-mix(in oklch, var(--color-male-soft), transparent 6%), transparent 52%),
-    var(--color-surface);
+  font: 400 1.1rem/1.75 var(--font-serif);
 }
 
 .family-mini-self {
@@ -456,9 +352,5 @@ a.family-mini-card:hover {
 
   .profile-name {
     font-size: 2.5rem;
-  }
-
-  .family-mini-map {
-    padding: 1.25rem;
   }
 }

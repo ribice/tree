@@ -20,6 +20,7 @@ export interface TreeLabels {
   zoomIn: string;
   zoomOut: string;
   reset: string;
+  overview: string;
   fullscreen: string;
   exitFullscreen: string;
   expandAll: string;
@@ -82,15 +83,6 @@ export default function FamilyTree({
     [treePeople, collapsed],
   );
 
-  // anchor ids that can be collapsed (used by "collapse all")
-  const allCollapsible = useMemo(
-    () =>
-      treePeople.length
-        ? computeLayout(treePeople, new Set()).toggles.map((t) => t.anchorId)
-        : [],
-    [treePeople],
-  );
-
   // Bumped by "expand all" / "collapse all", which change the whole picture.
   const [fitRequest, setFitRequest] = useState(0);
   const viewportFitKey = `${
@@ -98,7 +90,8 @@ export default function FamilyTree({
   }:${fitRequest}`;
   const {
     containerRef,
-    transform,
+    sceneRef,
+    overview,
     setTransform,
     ready,
     isDragging,
@@ -111,7 +104,7 @@ export default function FamilyTree({
     onPointerMove,
     onPointerUp,
     onClickCapture,
-  } = useTreeViewport(layout, viewportFitKey);
+  } = useTreeViewport(layout, viewportFitKey, branchPerson?.id ?? null);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [focusTarget, setFocusTarget] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -156,7 +149,8 @@ export default function FamilyTree({
     urlFocusHandled.current = true;
     // Deep-link: ?focus=<id> reveals, centers and highlights a person.
     try {
-      const id = new URLSearchParams(window.location.search).get("focus");
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("focus") || params.get("branch");
       if (id && people.some((p) => p.id === id)) {
         const path = revealPathOf(id, people);
         setCollapsed((prev) => {
@@ -225,9 +219,13 @@ export default function FamilyTree({
         el.querySelector<HTMLElement>(`a[href$="/${target}"]`)?.focus({ preventScroll: true });
       });
     }
-    const tmr = setTimeout(() => setHighlight(null), 3000);
-    return () => clearTimeout(tmr);
-  }, [focusTarget, layout]);
+  }, [focusTarget, layout, setTransform]);
+
+  useEffect(() => {
+    if (!highlight) return;
+    const timer = setTimeout(() => setHighlight(null), 3000);
+    return () => clearTimeout(timer);
+  }, [highlight]);
 
   const toggle = useCallback((id: string) => {
     const node = layoutRef.current.nodes.find((n) => n.person.id === id);
@@ -254,7 +252,8 @@ export default function FamilyTree({
   }, [layout, setTransform]);
 
   const collapseAll = () => {
-    setCollapsed(new Set(allCollapsible));
+    const full = collapsed.size ? computeLayout(treePeople, new Set()) : layout;
+    setCollapsed(new Set(full.toggles.map((toggle) => toggle.anchorId)));
     setFitRequest((n) => n + 1);
   };
   const expandAll = () => {
@@ -273,16 +272,19 @@ export default function FamilyTree({
     }
   };
 
+  const searchIndex = useMemo(() => treePeople.map((person) => ({
+    person,
+    fields: [person.name, person.treeName, person.nickname, person.tagline, person.lifespan, person.birthplace]
+      .map((value) => foldSearchText(value ?? "")),
+  })), [treePeople]);
   const normalizedSearch = foldSearchText(searchQuery.trim());
-  const searchResults = normalizedSearch
-    ? treePeople
-        .filter((p) =>
-          [p.name, p.treeName, p.nickname, p.tagline, p.lifespan, p.birthplace]
-            .filter(Boolean)
-            .some((value) => foldSearchText(value!).includes(normalizedSearch)),
-        )
-        .slice(0, 20)
-    : [];
+  const searchResults = useMemo(() => {
+    if (!normalizedSearch) return [];
+    return searchIndex
+      .filter(({ fields }) => fields.some((field) => field.includes(normalizedSearch)))
+      .slice(0, 20)
+      .map(({ person }) => person);
+  }, [normalizedSearch, searchIndex]);
   const selectFirstSearchResult = () => {
     if (searchResults[0]) focusPerson(searchResults[0].id);
   };
@@ -304,14 +306,9 @@ export default function FamilyTree({
       onKeyDown={onKeyDown}
       onFocusCapture={(event) => {
         const card = event.target as Element;
-        if (card.matches("a.tree-person-card:focus-visible")) revealElement(card);
+        if (card.matches("foreignObject :focus-visible")) revealElement(card);
       }}
       className="tree-shell relative w-full overflow-hidden rounded-lg border border-line bg-surface shadow-sm"
-      style={{
-        backgroundImage:
-          "linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px), radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--color-accent-soft), transparent 28%), transparent 34%)",
-        backgroundSize: "42px 42px, 42px 42px, 100% 100%",
-      }}
     >
       <p id="tree-keyboard-help" className="sr-only">
         {labels.keyboardHelp}
@@ -329,6 +326,16 @@ export default function FamilyTree({
         </div>
       )}
 
+      <TreeSearch
+        labels={labels}
+        query={searchQuery}
+        normalizedQuery={normalizedSearch}
+        results={searchResults}
+        onQueryChange={setSearchQuery}
+        onFocusPerson={focusPerson}
+        onSelectFirst={selectFirstSearchResult}
+      />
+
       <svg
         ref={wheelTargetRef}
         className="h-full w-full touch-none select-none"
@@ -343,9 +350,7 @@ export default function FamilyTree({
         onPointerCancel={onPointerUp}
         onClickCapture={onClickCapture}
       >
-        <g
-          transform={`translate(${transform.x},${transform.y}) scale(${transform.k})`}
-        >
+        <g ref={sceneRef}>
           <TreeEdges layout={layout} lineage={lineage} />
           {layout.nodes.map((n) => (
             <TreePersonCard
@@ -367,16 +372,6 @@ export default function FamilyTree({
           />
         </g>
       </svg>
-
-      <TreeSearch
-        labels={labels}
-        query={searchQuery}
-        normalizedQuery={normalizedSearch}
-        results={searchResults}
-        onQueryChange={setSearchQuery}
-        onFocusPerson={focusPerson}
-        onSelectFirst={selectFirstSearchResult}
-      />
 
       {branchPerson && (
         <div className="tree-branch-banner">
@@ -421,6 +416,7 @@ export default function FamilyTree({
         onZoomIn={() => zoomBy(1.25)}
         onZoomOut={() => zoomBy(0.8)}
         onReset={fit}
+        onOverview={overview}
       />
 
       <p className="tree-hint pointer-events-none absolute bottom-4 left-4 text-xs text-muted">
@@ -527,9 +523,9 @@ const TreeToggles = memo(function TreeToggles({
         return (
           <foreignObject
             key={`t${tg.anchorId}`}
-            x={tg.x - 30}
+            x={tg.x - 42}
             y={tg.y - 11}
-            width={60}
+            width={84}
             height={24}
           >
             <div className="flex h-full w-full items-center justify-center">
@@ -540,7 +536,7 @@ const TreeToggles = memo(function TreeToggles({
                 data-tree-control
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => onToggle(tg.anchorId)}
-                className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted shadow-sm transition hover:border-accent hover:text-accent"
+                className="pointer-events-auto flex whitespace-nowrap items-center gap-0.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted shadow-sm transition hover:border-accent hover:text-accent"
               >
                 {tg.collapsed ? moreLabel : "\u2212"}
               </button>

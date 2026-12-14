@@ -1,9 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#4f6bd0" />
-  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
-    <circle cx="16" cy="8" r="3" fill="#fff" stroke="none" />
-    <circle cx="9" cy="23" r="3" fill="#fff" stroke="none" />
-    <circle cx="23" cy="23" r="3" fill="#fff" stroke="none" />
-    <path d="M16 11 V16 M16 16 H9 V20 M16 16 H23 V20" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#214d3d">
+  <defs>
+    <path id="leaf" d="M0 0Q-9-6 0-15Q9-6 0 0"/>
+    <g id="half">
+      <path d="M32 52C27 46 31 42 22 36Q15 35 9 29Q16 33 22 33L17 24Q21 30 26 33L30 36Q30 30 24 21Q31 28 32 30ZM32 46Q27 53 13 55Q22 56 28 53L23 59Q31 55 32 53Z"/>
+      <use href="#leaf" transform="translate(25 22) rotate(-36) scale(.98)"/>
+      <use href="#leaf" transform="translate(17 24) rotate(-47) scale(.85)"/>
+      <use href="#leaf" transform="translate(14 30) rotate(-65) scale(.85)"/>
+      <use href="#leaf" transform="translate(16 37) rotate(-95) scale(.88)"/>
+      <use href="#leaf" transform="translate(23 39) rotate(-126) scale(.84)"/>
+      <use href="#leaf" transform="translate(27 42) rotate(-148) scale(.6)"/>
+      <use href="#leaf" transform="translate(26 30) rotate(-50) scale(.6)"/>
+    </g>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(64 0) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(32 18) scale(1.04)"/>
+  <path d="M32 16Q30 32 30 42L32 62L34 42Q34 32 32 16"/>
 </svg>

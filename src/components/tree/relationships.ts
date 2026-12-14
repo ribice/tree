@@ -40,12 +40,20 @@ export function revealPathOf(id: string, people: TreeNodePerson[]): string[] {
 export function descendantsOf(id: string, people: TreeNodePerson[]): string[] {
   const out = new Set<string>();
 
+  const children = new Map<string, string[]>();
+  for (const person of people) {
+    for (const parent of person.parents) {
+      const ids = children.get(parent) ?? [];
+      ids.push(person.id);
+      children.set(parent, ids);
+    }
+  }
+
   const walk = (personId: string) => {
-    for (const person of people) {
-      if (person.parents.includes(personId) && !out.has(person.id)) {
-        out.add(person.id);
-        walk(person.id);
-      }
+    for (const child of children.get(personId) ?? []) {
+      if (out.has(child)) continue;
+      out.add(child);
+      walk(child);
     }
   };
 

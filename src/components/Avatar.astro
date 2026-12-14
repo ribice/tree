@@ -1,4 +1,6 @@
 ---
+import { thumbnail } from "../lib/thumbnail";
+
 interface Props {
   name: string;
   photo?: string;
@@ -40,7 +42,7 @@ const zoomable = lightbox && Boolean(photo);
   {
     photo ? (
       <img
-        src={photo}
+        src={thumbnail(photo, size === "lg" ? "large" : "small")}
         alt={name}
         width={px}
         height={px}

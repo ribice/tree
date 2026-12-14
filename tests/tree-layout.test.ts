@@ -7,6 +7,7 @@ const person = (over: Partial<TreeNodePerson> & { id: string }): TreeNodePerson 
   lifespan: "",
   initials: over.id[0]!.toUpperCase(),
   living: false,
+  ribicFamily: true,
   parents: [],
   spouses: [],
   spouseLinks: [],

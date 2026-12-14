@@ -4,27 +4,14 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout lang="bs" title="404 · Ribić – Kifić">
   <section class="mx-auto flex max-w-xl flex-col items-center px-5 py-24 text-center">
-    <span
-      class="flex h-14 w-14 items-center justify-center rounded-lg bg-accent-soft text-2xl text-accent"
-      >❦</span
-    >
+    <img src="/favicon.svg" width="72" height="72" alt="" />
     <h1 class="mt-6 text-4xl font-semibold text-ink">404</h1>
     <p class="mt-3 text-muted">
       Ova stranica ne postoji. · This page doesn't exist.
     </p>
     <div class="mt-7 flex flex-wrap justify-center gap-3">
-      <a
-        href="/"
-      class="button-primary"
-      >
-        Naslovna
-      </a>
-      <a
-        href="/en/"
-      class="button-secondary"
-      >
-        Home (English)
-      </a>
+      <a href="/" class="button-primary">Naslovna</a>
+      <a href="/en/" class="button-secondary" lang="en">Home (English)</a>
     </div>
   </section>
 </Layout>
