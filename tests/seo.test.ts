@@ -7,6 +7,7 @@ import {
   jsonLdScript,
   personDescription,
   personJsonLd,
+  shareImageFile,
 } from "../src/lib/seo";
 
 const person = {
@@ -40,8 +41,9 @@ describe("seo helpers", () => {
     expect(canonicalUrl("/people/avdikadija/", "en")).toBe(
       "https://tree.ribic.ba/en/people/avdikadija/",
     );
-    expect(absoluteUrl("/og/avdikadija.png", "en")).toBe(
-      "https://tree.ribic.ba/og/avdikadija.png",
+    expect(shareImageFile("bs")).toBe("bs.jpg");
+    expect(absoluteUrl(`/og/${shareImageFile("en", "avdikadija")}`, "en")).toBe(
+      "https://tree.ribic.ba/og/en/avdikadija.jpg",
     );
   });
 

@@ -34,6 +34,10 @@ export function absoluteUrl(path: string, locale: Locale): string {
   return ORIGIN[locale] + (path.startsWith("/") ? path : `/${path}`);
 }
 
+export function shareImageFile(locale: Locale, personId?: string): string {
+  return personId ? `${locale}/${personId}.jpg` : `${locale}.jpg`;
+}
+
 export function alternateLinks(pathname: string): AlternateLink[] {
   const bsPath = pathForLocale(pathname, "bs");
   const enPath = pathForLocale(pathname, "en");

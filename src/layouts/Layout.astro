@@ -12,6 +12,7 @@ import {
   canonicalUrl,
   jsonLdScript,
   pathForLocale,
+  shareImageFile,
   websiteJsonLd,
 } from "../lib/seo";
 
@@ -19,7 +20,7 @@ interface Props {
   lang?: Locale;
   title?: string;
   description?: string;
-  ogImagePath?: string;
+  ogPersonId?: string;
   ogType?: string;
   jsonLd?: unknown | unknown[];
 }
@@ -28,7 +29,7 @@ const {
   lang = "bs",
   title,
   description,
-  ogImagePath,
+  ogPersonId,
   ogType = "website",
   jsonLd,
 } = Astro.props;
@@ -45,7 +46,8 @@ const enPath = pathForLocale(switchPath, "en");
 const altPath = lang === "bs" ? enPath : bsPath;
 
 const canonical = canonicalUrl(Astro.url.pathname, lang);
-const ogImage = absoluteUrl(ogImagePath ?? "/og.png", lang);
+const ogImage = absoluteUrl(`/og/${shareImageFile(lang, ogPersonId)}`, lang);
+const ogImageAlt = ogPersonId ? pageTitle : `${t("site.title")} · ${t("home.kicker")}`;
 const ogLocale = lang === "bs" ? "bs_BA" : "en_US";
 const alternates = isNotFound ? [] : alternateLinks(Astro.url.pathname);
 
@@ -98,13 +100,15 @@ const jsonLdItems = [
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <title>{pageTitle}</title>
     {

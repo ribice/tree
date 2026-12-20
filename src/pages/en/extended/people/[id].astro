@@ -42,7 +42,7 @@ const jsonLd = [
   title={`${person.data.name} · ${t("view.extended")} · ${t("site.title")}`}
   description={description}
   ogType="profile"
-  ogImagePath={`/og/${person.id}.png`}
+  ogPersonId={person.id}
   jsonLd={jsonLd}
 >
   <ProfileView lang="en" person={person} view="extended" />
