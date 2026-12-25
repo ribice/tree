@@ -25,6 +25,8 @@ Prema [historiji općine Jezero](https://www.opstinajezero.org/lat/istorija/c269
 
 Da je Jezero bilo centar kadiluka navodi i [knjiga o Jajcu, Jezeru i Šipovu](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO) (Sarajevo – Jajce, 2017), prema kojoj je početkom 17. stoljeća postalo uređena kasaba.
 
+Prema zborniku [»Bošnjaci Šipova kroz historiju«](https://de.scribd.com/doc/290038520/Bo%C5%A1njaci-%C5%A0ipova-Kroz-Historiju-zbornik-radova) (Zenica, 1999), Jezero je u prvoj polovini 17. stoljeća postalo središte posebnog kadiluka, kojem su pripadale nahije Jezero, Soko, Janj, Gerzovo, Ključ i Bilaj. Novu upravnu podjelu uveo je upravo Omer-paša Latas, 1850–1852.
+
 Batinanje jezerskog kadije potvrđuje i historiografija. Galib Šljivo u knjizi »Omer-paša Latas u Bosni i Hercegovini 1850–1852« (Svjetlost, Sarajevo, 1977, str. 116–117) piše da su ustanici poraženi kod Jezera 19. marta 1851, da je Đulhisar pritom mnogo oštećen i da je Omer-paša 27. marta krenuo iz Jajca prema Banjaluci: »Kad je stigao u Varcar-Vakuf naredio je da se izbatina kadija iz Jezera.« Varcar-Vakuf je današnji Mrkonjić Grad. Šljivo kadiju ne imenuje, ali se mjesto, služba i vrijeme slažu s porodičnim predanjem. Broj štapova, okivanje i smrt u Carigradu na tom mjestu ne spominje.
 
 U sačuvanom prvom dijelu Jukićevog [»Putovanja iz Sarajeva u Carigrad«](https://ivanlovrenovic.com/clanci/bosna-argentina/ivan-fra-frano-jukic-putovanje-iz-sarajeva-u-carigrad) iz 1852. piše da su mu vojnici Omer-pašine prethodnice ispričali kako su porobili Jajce, Jezero i Krajinu. Epizoda s jezerskim kadijom u tom dijelu se ne nalazi, a najavljeni drugi dio putopisa nikad nije pronađen, pa izvor navedenih Jukićevih riječi još treba utvrditi.
