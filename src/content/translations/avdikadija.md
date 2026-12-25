@@ -15,3 +15,5 @@ Avdikadija's daughter-in-law Hanumica remembered it differently: by her account,
 After the torture, Omer-pasha had the old kadi shackled and marched on foot with 1,500 Bosnian rebels toward Constantinople. Friar Jukić, himself a prisoner, marvelled that the man of 76 reached Constantinople alive, over 1,500 km away: »Behold the hard Bosnian bone!« The old kadi of Jezero died in a Constantinople prison.
 
 According to the [Jezero municipality's history](https://www.opstinajezero.org/lat/istorija/c269), the town held judicial status from 1667 until the second half of the 19th century, which fits the family account of a kadi of Jezero. Avdikadija himself is not mentioned there by name.
+
+A [book on Jajce, Jezero and Šipovo](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO) (Sarajevo – Jajce, 2017) likewise names Jezero as the centre of a kadiluk, a kadi's district, after it became an established town in the early 17th century.

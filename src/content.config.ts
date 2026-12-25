@@ -25,6 +25,7 @@ const people = defineCollection({
     parents: z.array(z.string()).default([]),
     // Spouse / partner relations. Either a plain id, or an object with optional
     // marriage and divorce years: { id: "hava", married: "1971", divorced: "1990" }
+    // Use divorced: "" when the couple divorced but the year is unknown.
     spouses: z
       .array(
         z.union([

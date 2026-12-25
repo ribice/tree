@@ -57,7 +57,7 @@ for (const [id, { file, data }] of people) {
       continue;
     }
     for (const yr of ["married", "divorced"]) {
-      if (entry && typeof entry === "object" && entry[yr] != null && !/\d{4}/.test(String(entry[yr]))) {
+      if (entry && typeof entry === "object" && entry[yr] != null && !(yr === "divorced" && entry[yr] === "") && !/\d{4}/.test(String(entry[yr]))) {
         warnings.push(`${file}: spouse "${sid}" ${yr} "${entry[yr]}" has no recognizable year`);
       }
     }

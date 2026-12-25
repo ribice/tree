@@ -23,10 +23,14 @@ export const changelog: ChangelogEntry[] = [
       bs: [
         "Dopunjena je biografija dr. Enesa Ribića.",
         "Dodane su napomene kod Avdikadije, Šemse, Fahre i Mehage Hasića.",
+        "Usklađeno je ime Hanumicinog oca: Salih-beg Ganibegović.",
+        "Ispravljen je bračni status Mersida i Selme.",
       ],
       en: [
         "The biography of Dr. Enes Ribić was expanded.",
         "Notes were added for Avdikadija, Šemso, Fahra and Mehaga Hasić.",
+        "The name of Hanumica's father was made consistent: Salih-beg Ganibegović.",
+        "The marital status of Mersid and Selma was corrected.",
       ],
     },
   },

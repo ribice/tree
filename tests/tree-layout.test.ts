@@ -35,6 +35,14 @@ describe("computeLayout", () => {
     expect(lay.marriages[0].divorcedDate).toBe("1950");
   });
 
+  it("marks a divorce whose year is unknown", () => {
+    const lay = computeLayout([
+      person({ id: "a", spouses: ["b"], spouseLinks: [{ id: "b", divorced: "" }] }),
+      person({ id: "b", spouses: ["a"], spouseLinks: [{ id: "a" }] }),
+    ]);
+    expect(lay.marriages[0].divorced).toBe(true);
+  });
+
   it("connects parents to children", () => {
     const lay = computeLayout(data);
     expect(lay.links.length).toBe(2); // a+b -> c, a+b -> d

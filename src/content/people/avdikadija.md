@@ -22,3 +22,5 @@ Avdikadijina nevjesta Hanumica, žena Kifina, taj je događaj drukčije pamtila 
 Po završenom mučenju Omer-paša je dao starog kadiju okovati i s 1500 bosanskih ustanika pješke poveo prema Carigradu. Fra Jukić, i sam zatvorenik, zadivljeno bilježi da je starac od 76 godina živ stigao do Carigrada, preko 1500 km daleko: »Eto što ti je tvrda bosanska kost!« Stari Jezerski kadija umro je u carigradskoj tamnici.
 
 Prema [historiji općine Jezero](https://www.opstinajezero.org/lat/istorija/c269), naselje je od 1667. do druge polovine 19. vijeka imalo status sudske vlasti, što se slaže s predanjem o jezerskom kadiji. Sam Avdikadija se tamo ne spominje poimenice.
+
+Da je Jezero bilo centar kadiluka navodi i [knjiga o Jajcu, Jezeru i Šipovu](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO) (Sarajevo – Jajce, 2017), prema kojoj je početkom 17. stoljeća postalo uređena kasaba.

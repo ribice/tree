@@ -168,7 +168,8 @@ function buildForest(people: TreeNodePerson[], collapsed: Set<string>): Unit[] {
     return {
       married: links.find((l) => l.married)?.married,
       divorcedDate: links.find((l) => l.divorced)?.divorced,
-      divorced: links.some((l) => Boolean(l.divorced)),
+      // An empty string records a divorce whose year is unknown.
+      divorced: links.some((l) => l.divorced !== undefined),
     };
   };
 
