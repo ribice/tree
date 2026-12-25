@@ -21,4 +21,8 @@ Bio je prvi ljekar iz Jajca koji je cijeli radni vijek proveo u svom gradu. U dv
 
 Oko izbora 1990. bio je predsjednik Saveza reformskih snaga Jugoslavije u Jajcu, stranke Ante Markovića ([Zločini nad Bošnjacima Jajca, Jezera i Šipova 1992–1995](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO), 2017).
 
+Autor teksta o jezerskom džematu zapisao je da su se 12. novembra 2004, uoči Bajrama, on i Enes bez dogovora našli pred jezerskom džamijom kad su joj na munari ponovo upaljeni kandilji ([Medžlis IZ Jajce](https://miz-jajce.com/jezero/)).
+
+Općinsko vijeće Jajce dodijelilo mu je 13. februara 2025. posthumno Plaketu Općine Jajce, a preuzela ju je kćerka Sajma ([Općina Jajce](https://www.opcina-jajce.ba/aktuelnosti/vijestinove/3803-obiljezen-dan-opcine-jajce-4.html)).
+
 Izvori: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).

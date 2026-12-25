@@ -12,4 +12,8 @@ He was the first physician from Jajce to spend his whole career in the town. He 
 
 Around the 1990 elections he was president of the Jajce branch of the Union of Reform Forces of Yugoslavia, Ante Marković's party ([Zločini nad Bošnjacima Jajca, Jezera i Šipova 1992–1995](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO), 2017).
 
+The author of an account of the Jezero congregation wrote that on 12 November 2004, on the eve of Bajram, he and Enes met by chance in front of the Jezero mosque when the lights on its minaret were lit again ([Medžlis IZ Jajce](https://miz-jajce.com/jezero/)).
+
+On 13 February 2025 the Jajce Municipal Council posthumously awarded him the Plaque of the Municipality of Jajce, which was accepted by his daughter Sajma ([Municipality of Jajce](https://www.opcina-jajce.ba/aktuelnosti/vijestinove/3803-obiljezen-dan-opcine-jajce-4.html)).
+
 Sources: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).
