@@ -6,6 +6,7 @@ birthplace: "Jezero"
 parents: [halim, hafa-dizdar]
 spouses:
   - selma-paldum
+photo: "/photos/mersid.jpg"
 tagline: "Sin Halima i Hafe"
 ---
 
