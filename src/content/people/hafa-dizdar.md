@@ -7,6 +7,7 @@ birthplace: "Glamoč"
 parents: [dervis-dizdar, ciba-ciric]
 spouses:
   - halim
+photo: "/photos/hafa-dizdar.jpg"
 tagline: "Kćerka Derviša i Čibe"
 ---
 
