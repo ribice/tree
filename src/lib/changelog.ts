@@ -84,13 +84,13 @@ export const changelog: ChangelogEntry[] = [
     changes: {
       bs: [
         "Imenik je proširen novim osobama iz GEDCOM fajla i povezanim prevodima.",
-        "Dopunjene su grane Lunja, Dizdar, Bašić, Gradečak, Hasić, Šuškić, Krpo i druge povezane porodice.",
+        "Dopunjene su grane Lunja, Dizdar, Bašić, Gradečak, Hasić, Šuškić i druge povezane porodice.",
         "Kod neslaganja su prednost dobili datumi, roditeljske veze i bračne veze iz GEDCOM izvora.",
         "GEDCOM fajl je nakon uvoza uklonjen iz repozitorija.",
       ],
       en: [
         "The directory was expanded with new people from the GEDCOM file and matching translations.",
-        "The Lunja, Dizdar, Bašić, Gradečak, Hasić, Šuškić, Krpo, and other connected branches were filled out.",
+        "The Lunja, Dizdar, Bašić, Gradečak, Hasić, Šuškić, and other connected branches were filled out.",
         "Where records disagreed, dates, parent links, and marriage links from the GEDCOM source were preferred.",
         "The GEDCOM file was removed from the repository after import.",
       ],

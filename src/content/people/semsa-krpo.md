@@ -1,11 +1,10 @@
 ---
 name: "Šemsa Krpo"
 sex: "f"
-parents: [izet-krpo]
 spouses:
   - enes-hasic
 visibility: "extended"
-tagline: "Kćerka Izeta"
+tagline: "Žena Enesa Hasića"
 ---
 
-Kćerka je [Izeta](/people/izet-krpo). Suprug: [Enes](/people/enes-hasic) Hasić.
+Suprug: [Enes](/people/enes-hasic) Hasić.
