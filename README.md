@@ -23,6 +23,11 @@ imenovanu prema id-u osobe, npr. `public/photos/avdikadija.jpg`, pa u frontmatte
 osobe upiši `photo: "/photos/avdikadija.jpg"`. Ako slika dolazi kroz formu,
 pošalji link u polje za fotografiju i kratko napiši izvor.
 
+Porodične fotografije na stranici `/gallery` su parovi fajlova u
+`src/content/gallery/`: slika i istoimeni `.md` s naslovom (bs/en) i označenim
+osobama (`id` te položaj lica `x`/`y` u procentima). Ista slika se automatski
+pojavljuje i na profilima označenih osoba.
+
 Urednički pregled nepotpunih zapisa nalazi se na `/quality`; tu se vide osobe
 kojima nedostaju datumi, mjesta, biografije, spol, fotografije ili veze za
 provjeru.

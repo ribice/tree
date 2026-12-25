@@ -7,6 +7,7 @@ birthplace: "Jezero"
 parents: [avdo-kifin, hava]
 spouses:
   - fahra
+photo: "/photos/rasim.jpg"
 tagline: "Čuvar porodičnog stabla"
 ---
 

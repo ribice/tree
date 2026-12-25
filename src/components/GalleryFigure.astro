@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import { getAllPeople, getPeople, indexById } from "../lib/people";
+import type { GalleryPhoto } from "../lib/gallery";
+import { localize, useTranslations, type Locale } from "../i18n/ui";
+
+interface Props {
+  photo: GalleryPhoto;
+  lang: Locale;
+  sizes: string;
+  /** Tagged person whose profile is being shown; not linked to itself. */
+  currentId?: string;
+}
+const { photo, lang, sizes, currentId } = Astro.props;
+const t = useTranslations(lang);
+const { image, title, note } = photo.data;
+
+const people = indexById(await getAllPeople());
+const coreIds = new Set((await getPeople()).map((p) => p.id));
+const tags = photo.data.people.map((tag) => {
+  const person = people.get(tag.id);
+  if (!person) throw new Error(`Gallery photo "${photo.id}" tags unknown person "${tag.id}"`);
+  const section = coreIds.has(tag.id) ? "/people" : "/extended/people";
+  return { ...tag, name: person.data.name, href: localize(`${section}/${tag.id}`, lang) };
+});
+const alt = `${title[lang]}: ${tags.map((tag) => tag.name).join(", ")}`;
+---
+
+<figure class="gallery-figure">
+  <div class="gallery-frame">
+    <button type="button" aria-label={`${t("gallery.enlarge")}: ${title[lang]}`}
+      data-lightbox-src={image.src} data-lightbox-alt={alt}>
+      <Image src={image} alt={alt} widths={[400, 700, 1000, image.width]} sizes={sizes} quality={84} />
+    </button>
+    {/* Pointer shortcuts only: the caption has the same links for keyboard and touch. */}
+    {tags.map((tag) => (
+      <a class="gallery-tag" href={tag.href} style={`left:${tag.x}%;top:${tag.y}%`} tabindex="-1" aria-hidden="true">
+        <span>{tag.name}</span>
+      </a>
+    ))}
+  </div>
+  <figcaption>
+    <strong>{title[lang]}</strong>
+    {note && <small>{note[lang]}</small>}
+    {tags.length > 0 && (
+      <p>
+        {t(tags.length > 1 ? "gallery.peopleLeftToRight" : "gallery.people")}:{" "}
+        {tags.map((tag, i) => (
+          <Fragment>{i > 0 && ", "}{tag.id === currentId ? <span>{tag.name}</span> : <a href={tag.href}>{tag.name}</a>}</Fragment>
+        ))}
+      </p>
+    )}
+  </figcaption>
+</figure>
+
+<style>
+  .gallery-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+  }
+  button { display: block; width: 100%; cursor: zoom-in; }
+  button:focus-visible { outline-offset: -4px; }
+  .gallery-frame :global(img) { display: block; width: 100%; height: auto; }
+  .gallery-tag {
+    display: none;
+    position: absolute;
+    width: 19%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+  }
+  .gallery-tag span {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.4rem;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .gallery-tag { display: block; }
+    .gallery-tag:hover { z-index: 1; border-color: var(--color-surface); }
+    .gallery-tag:hover span { opacity: 1; }
+  }
+  figcaption { margin-top: 0.85rem; }
+  strong { display: block; font: 550 1.25rem/1.35 var(--font-serif); letter-spacing: -0.02em; }
+  small { color: var(--color-muted); font-size: 0.86rem; }
+  p { margin-top: 0.4rem; font-size: 0.94rem; line-height: 1.6; }
+  p a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+</style>

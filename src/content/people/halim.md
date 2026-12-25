@@ -6,6 +6,7 @@ died: "15.12.2019"
 parents: [rasim, fahra]
 spouses:
   - hafa-dizdar
+photo: "/photos/halim.jpg"
 tagline: "Sin Rasima i Fahre"
 ---
 

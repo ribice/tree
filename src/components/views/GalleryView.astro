@@ -1,0 +1,34 @@
+---
+import ArchiveHeader from "../ui/ArchiveHeader.astro";
+import GalleryFigure from "../GalleryFigure.astro";
+import Lightbox from "../Lightbox.astro";
+import { getGallery } from "../../lib/gallery";
+import { useTranslations, type Locale } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const photos = await getGallery();
+---
+
+<section class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+  <ArchiveHeader icon="photo" label={t("archive.name")} title={t("gallery.title")} description={t("gallery.subtitle")} />
+  <div class="gallery-grid">
+    {photos.map((photo) => (
+      <GalleryFigure photo={photo} lang={lang} sizes="(max-width: 720px) 92vw, 680px" />
+    ))}
+  </div>
+</section>
+<Lightbox closeLabel={t("common.close")} />
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 42rem));
+    justify-content: center;
+    gap: 2.5rem 2rem;
+    margin-top: 2rem;
+  }
+</style>

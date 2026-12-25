@@ -25,7 +25,18 @@ export const ui = {
     "meta.quality":
       "Pregled nepotpunih i sumnjivih podataka u porodičnom stablu Ribića – Kifića.",
 
+    "meta.gallery":
+      "Porodične fotografije Ribića – Kifića s označenim osobama i vezama na njihove biografije.",
+
+    "gallery.title": "Galerija",
+    "gallery.subtitle": "Stare porodične fotografije i ljudi na njima.",
+    "gallery.people": "Na slici",
+    "gallery.peopleLeftToRight": "Na slici, slijeva nadesno",
+    "gallery.enlarge": "Uvećaj sliku",
+    "person.photos": "Fotografije",
+
     "nav.home": "Početna",
+    "nav.gallery": "Galerija",
     "nav.stats": "Brojke",
     "nav.tree": "Stablo",
     "nav.directory": "Imenik",
@@ -267,7 +278,18 @@ export const ui = {
     "meta.quality":
       "A review of incomplete and suspicious data in the Ribić – Kifić family tree.",
 
+    "meta.gallery":
+      "Ribić – Kifić family photographs, with the people in them tagged and linked to their biographies.",
+
+    "gallery.title": "Gallery",
+    "gallery.subtitle": "Old family photographs and the people in them.",
+    "gallery.people": "In the photo",
+    "gallery.peopleLeftToRight": "In the photo, left to right",
+    "gallery.enlarge": "Enlarge photo",
+    "person.photos": "Photographs",
+
     "nav.home": "Home",
+    "nav.gallery": "Gallery",
     "nav.stats": "Statistics",
     "nav.tree": "Tree",
     "nav.directory": "Directory",

@@ -36,6 +36,12 @@
   force = true
 
 [[redirects]]
+  from = "https://tree.ribic.ba/gallery"
+  to = "https://tree.ribic.ba/en/gallery/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://tree.ribic.ba/people"
   to = "https://tree.ribic.ba/en/people/"
   status = 301
@@ -98,6 +104,12 @@
 [[redirects]]
   from = "https://stablo.ribic.ba/en/extended/*"
   to = "https://stablo.ribic.ba/extended/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://stablo.ribic.ba/en/gallery"
+  to = "https://stablo.ribic.ba/gallery/"
   status = 301
   force = true
 

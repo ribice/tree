@@ -12,6 +12,22 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-25",
+    kind: "data",
+    title: {
+      bs: "Fotografije Rasima, Fahre i Halima",
+      en: "Photographs of Rasim, Fahra and Halim",
+    },
+    summary: {
+      bs: "Dodana je kolorizirana porodična fotografija iz vremena kad je Halim krenuo u vojsku.",
+      en: "Added a colorized family photograph from when Halim left for the army.",
+    },
+    changes: {
+      bs: ["Rasim, Fahra i Halim dobili su profilne slike.", "Fotografija je u novoj galeriji, s označenim osobama."],
+      en: ["Rasim, Fahra and Halim now have profile photos.", "The photograph is in the new gallery, with the people tagged."],
+    },
+  },
+  {
     date: "2026-06-22",
     kind: "data",
     title: {

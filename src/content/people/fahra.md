@@ -8,6 +8,7 @@ birthplace: "Glamoč"
 parents: [fatima-ganibegovic]
 spouses:
   - rasim
+photo: "/photos/fahra.jpg"
 tagline: "Kćerka Fatime"
 ---
 

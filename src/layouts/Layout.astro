@@ -58,6 +58,7 @@ const nav = [
   { href: localize("/", lang), label: t("nav.home") },
   { href: sectionPath("tree"), label: t("nav.tree") },
   { href: sectionPath("people"), label: t("nav.directory") },
+  { href: localize("/gallery", lang), label: t("nav.gallery") },
   { href: sectionPath("stats"), label: t("nav.stats") },
 ];
 const currentPath = pathForLocale(Astro.url.pathname, lang);
@@ -144,8 +145,8 @@ const jsonLdItems = [
         </nav>
 
         <div class="header-actions">
-          <a href={localize("/add", lang)} class="header-add">
-            <Icon name="add" />{t("nav.add")}
+          <a href={localize("/add", lang)} class="header-add" aria-label={t("nav.add")} title={t("nav.add")}>
+            <Icon name="add" /><span>{t("nav.add")}</span>
           </a>
           <a href={altPath} data-bs={bsPath} data-en={enPath} class="lang-switch">
             <Icon name="globe" size={17} />{t("nav.langName")}

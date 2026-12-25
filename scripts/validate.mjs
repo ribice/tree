@@ -123,6 +123,20 @@ for (const id of people.keys()) {
   if (color.get(id) === WHITE && !cycleFound) dfs(id);
 }
 
+// Gallery photos may only tag people who exist.
+const GALLERY_DIR = "src/content/gallery";
+if (existsSync(GALLERY_DIR)) {
+  for (const f of readdirSync(GALLERY_DIR).filter((f) => f.endsWith(".md"))) {
+    const { data } = matter(readFileSync(join(GALLERY_DIR, f), "utf8"));
+    if (!data.image || !existsSync(join(GALLERY_DIR, data.image))) {
+      errors.push(`gallery/${f}: image "${data.image}" not found`);
+    }
+    for (const tag of data.people ?? []) {
+      if (!people.has(tag.id)) errors.push(`gallery/${f}: tagged person "${tag.id}" does not exist`);
+    }
+  }
+}
+
 // Warn about translation files with no matching person.
 const TRANS_DIR = "src/content/translations";
 if (existsSync(TRANS_DIR)) {

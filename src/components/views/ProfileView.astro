@@ -4,6 +4,8 @@ import Icon from "../ui/Icon.astro";
 import { ancestralLine } from "../../lib/ancestry";
 import Avatar from "../Avatar.astro";
 import Lightbox from "../Lightbox.astro";
+import GalleryFigure from "../GalleryFigure.astro";
+import { getGallery } from "../../lib/gallery";
 import {
   getPeople,
   getAllPeople,
@@ -31,6 +33,7 @@ const isExtendedProfile = view === "extended";
 const people = isExtendedProfile ? await getAllPeople() : await getPeople();
 const translations = await getTranslations();
 const rels = relationships(person, people);
+const photos = await getGallery(person.id);
 
 // English bio comes from the translation entry when present.
 const translation = translations.get(person.id);
@@ -152,7 +155,7 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
     </div>
   </header>
 
-  {data.photo && <Lightbox closeLabel={t("common.close")} />}
+  {(data.photo || photos.length > 0) && <Lightbox closeLabel={t("common.close")} />}
 
   <div class="profile-body">
     {relativeCount > 0 && (
@@ -188,6 +191,14 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
       <div class="prose">
         {bioEntry.body?.trim() ? <Content /> : <p>{t("person.empty")}</p>}
       </div>
+      {photos.length > 0 && (
+        <div class="profile-photos">
+          <h2><Icon name="photo" size={23} />{t("person.photos")}</h2>
+          {photos.map((photo) => (
+            <GalleryFigure photo={photo} lang={lang} currentId={person.id} sizes="(max-width: 47rem) 92vw, 576px" />
+          ))}
+        </div>
+      )}
     </section>
     {lineage.length > 1 && (
       <section class="profile-line">

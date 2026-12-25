@@ -57,4 +57,26 @@ const translations = defineCollection({
   }),
 });
 
-export const collections = { people, translations };
+// Family photos for /gallery. People are tagged in the order they stand, left to
+// right; x and y are the centre of the face as a percentage of the image.
+const localized = z.object({ bs: z.string(), en: z.string() });
+const gallery = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/gallery" }),
+  schema: ({ image }) =>
+    z.object({
+      image: image(),
+      title: localized,
+      note: localized.optional(),
+      people: z
+        .array(
+          z.object({
+            id: z.string(),
+            x: z.number().min(0).max(100),
+            y: z.number().min(0).max(100),
+          }),
+        )
+        .default([]),
+    }),
+});
+
+export const collections = { people, translations, gallery };
