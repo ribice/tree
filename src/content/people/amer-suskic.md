@@ -1,5 +1,5 @@
 ---
-name: "Amer Šuškić"
+name: "Dr. Amer Šuškić"
 sex: "m"
 parents: [safet-suskic, hafa-safetova]
 visibility: "extended"
