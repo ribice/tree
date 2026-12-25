@@ -3,7 +3,7 @@ name: "Mirza Brkić"
 sex: "m"
 parents: [muradif-brkic, hanku-paldum]
 visibility: "extended"
-tagline: "Sin Muradifa i Hanku"
+tagline: "Sin Muradifa i Hanke"
 ---
 
-Roditelji su [Muradif](/people/muradif-brkic) Brkić i [Hanku](/people/hanku-paldum) Paldum.
+Roditelji su [Muradif](/people/muradif-brkic) Brkić i [Hanka](/people/hanku-paldum) Paldum.

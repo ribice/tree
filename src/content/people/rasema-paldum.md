@@ -5,7 +5,7 @@ parents: [mujo-paldum, pembu-dzihanic]
 spouses:
   - sejo-music
 visibility: "extended"
-tagline: "Kćerka Muje i Pembu"
+tagline: "Kćerka Muje i Pembe"
 ---
 
-Roditelji su [Mujo](/people/mujo-paldum) Paldum i [Pembu](/people/pembu-dzihanic) Džihanić. Suprug: [Sejo](/people/sejo-music) Musić.
+Roditelji su [Mujo](/people/mujo-paldum) Paldum i [Pemba](/people/pembu-dzihanic) Džihanić. Suprug: [Sejo](/people/sejo-music) Musić.

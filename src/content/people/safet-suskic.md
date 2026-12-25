@@ -8,7 +8,7 @@ parents: [husnija-suskic, celfa-ganibegovic]
 spouses:
   - hafa-safetova
 visibility: "extended"
-tagline: "Sin Husnijaa i Ćelfe"
+tagline: "Ljekar (primarius), internista i kardiolog"
 ---
 
 Roditelji su [Husnija](/people/husnija-suskic) Šuškić i [Ćelfa](/people/celfa-ganibegovic) Ganibegović. Supruga: [Hafa](/people/hafa-safetova).
