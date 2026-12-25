@@ -13,3 +13,5 @@ The friar Ivan Jukić, who travelled with Omer-pasha for a time, described it: �
 Avdikadija's daughter-in-law Hanumica remembered it differently: by her account, as he was struck Avdikadija shouted: »Strike, little Omer, damn your mother!«
 
 After the torture, Omer-pasha had the old kadi shackled and marched on foot with 1,500 Bosnian rebels toward Constantinople. Friar Jukić, himself a prisoner, marvelled that the man of 76 reached Constantinople alive, over 1,500 km away: »Behold the hard Bosnian bone!« The old kadi of Jezero died in a Constantinople prison.
+
+According to the [Jezero municipality's history](https://www.opstinajezero.org/lat/istorija/c269), the town held judicial status from 1667 until the second half of the 19th century, which fits the family account of a kadi of Jezero. Avdikadija himself is not mentioned there by name.

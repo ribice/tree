@@ -16,3 +16,7 @@ Enes, sin [Rasimov](/people/rasim) i brat [Halimov](/people/halim), rođen je 20
 Cijeli radni vijek proveo je kao ljekar u Jajcu — bio je načelnik Službe opće medicine i direktor Medicinskog centra Jajce (1972–1976) — izuzev izbjegličkog perioda od 1992. do 1996. u travničkom selu Mehurić. Bio je istaknuti ekološki aktivista i osnivač ekološkog pokreta u Jajcu, te osnivač Jajačkog akademskog kluba. Napisao je knjigu »Moje Jezero« i, kao i njegov otac Rasim, brižljivo je zapisao i sačuvao porodičnu historiju.
 
 Bio je oženjen [Džemilom](/people/dzemila), s kojom ima dvoje djece: [Nihada](/people/nihad), ljekara, i [Sajmu](/people/sajma), farmaceutkinju. Umro je 2. februara 2012. u bolnici u Jajcu, a ukopan je u rodnom Jezeru.
+
+Bio je prvi ljekar iz Jajca koji je cijeli radni vijek proveo u svom gradu. U dva mandata bio je član Predsjedništva Društva ljekara BiH, a osam godina predstavljao je Jajce u Predsjedništvu Republičkog ekološkog saveza BiH. Jajački akademski klub vodio je do smrti. Poslije rata zalagao se za povratak Bošnjaka i obnovu Sultan Bajazidove džamije u Jezeru. Po vlastitoj želji ukopan je pored roditelja, 4. februara 2012.
+
+Izvori: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).

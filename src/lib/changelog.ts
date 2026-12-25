@@ -14,6 +14,25 @@ export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-25",
     kind: "data",
+    title: { bs: "Biografije dopunjene javnim izvorima", en: "Biographies expanded from public sources" },
+    summary: {
+      bs: "Porodični zapisi upoređeni su s objavljenim izvorima; izvori su navedeni u biografijama.",
+      en: "Family records were compared with published sources, which are cited in the biographies.",
+    },
+    changes: {
+      bs: [
+        "Dopunjena je biografija dr. Enesa Ribića.",
+        "Dodane su napomene kod Avdikadije, Šemse, Fahre i Mehage Hasića.",
+      ],
+      en: [
+        "The biography of Dr. Enes Ribić was expanded.",
+        "Notes were added for Avdikadija, Šemso, Fahra and Mehaga Hasić.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-25",
+    kind: "data",
     title: {
       bs: "Fotografije Rasima, Fahre i Halima",
       en: "Photographs of Rasim, Fahra and Halim",

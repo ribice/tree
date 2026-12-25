@@ -7,3 +7,7 @@ Enes, son of [Rasim](/en/people/rasim) and brother of [Halim](/en/people/halim),
 He spent his entire working life as a physician in Jajce — serving as head of the General Medicine Service and director of the Jajce Medical Center (1972–1976) — apart from the refugee years from 1992 to 1996 spent in the village of Mehurić near Travnik. He was a prominent environmental activist and founder of the ecological movement in Jajce, as well as founder of the Jajce Academic Club. He wrote the book "Moje Jezero" ("My Jezero") and, like his father Rasim, carefully recorded and preserved the family history.
 
 He was married to [Džemila](/en/people/dzemila), with whom he had two children: [Nihad](/en/people/nihad), a physician, and [Sajma](/en/people/sajma), a pharmacist. He died on 2nd February 2012 in the hospital in Jajce and was buried in his native Jezero.
+
+He was the first physician from Jajce to spend his whole career in the town. He served two terms on the Presidency of the Medical Association of Bosnia and Herzegovina, and for eight years represented Jajce on the Presidency of the republic's Ecological Alliance. He led the Jajce Academic Club until his death. After the war he supported the return of Bosniaks and the rebuilding of the Sultan Bajazid Mosque in Jezero. At his own wish he was buried beside his parents, on 4 February 2012.
+
+Sources: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).

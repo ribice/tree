@@ -20,3 +20,5 @@ Taj događaj opisao je fra Ivan Jukić, koji je jedno vrijeme pratio Omer-pašu:
 Avdikadijina nevjesta Hanumica, žena Kifina, taj je događaj drukčije pamtila — po njenim riječima, na udaranje je Avdikadija vikao: »Udri Omerica, jebem ti majku!«
 
 Po završenom mučenju Omer-paša je dao starog kadiju okovati i s 1500 bosanskih ustanika pješke poveo prema Carigradu. Fra Jukić, i sam zatvorenik, zadivljeno bilježi da je starac od 76 godina živ stigao do Carigrada, preko 1500 km daleko: »Eto što ti je tvrda bosanska kost!« Stari Jezerski kadija umro je u carigradskoj tamnici.
+
+Prema [historiji općine Jezero](https://www.opstinajezero.org/lat/istorija/c269), naselje je od 1667. do druge polovine 19. vijeka imalo status sudske vlasti, što se slaže s predanjem o jezerskom kadiji. Sam Avdikadija se tamo ne spominje poimenice.
