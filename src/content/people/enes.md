@@ -19,4 +19,6 @@ Bio je oženjen [Džemilom](/people/dzemila), s kojom ima dvoje djece: [Nihada](
 
 Bio je prvi ljekar iz Jajca koji je cijeli radni vijek proveo u svom gradu. U dva mandata bio je član Predsjedništva Društva ljekara BiH, a osam godina predstavljao je Jajce u Predsjedništvu Republičkog ekološkog saveza BiH. Jajački akademski klub vodio je do smrti. Poslije rata zalagao se za povratak Bošnjaka i obnovu Sultan Bajazidove džamije u Jezeru. Po vlastitoj želji ukopan je pored roditelja, 4. februara 2012.
 
+Oko izbora 1990. bio je predsjednik Saveza reformskih snaga Jugoslavije u Jajcu, stranke Ante Markovića ([Zločini nad Bošnjacima Jajca, Jezera i Šipova 1992–1995](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO), 2017).
+
 Izvori: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).

@@ -10,4 +10,6 @@ He was married to [Džemila](/en/people/dzemila), with whom he had two children:
 
 He was the first physician from Jajce to spend his whole career in the town. He served two terms on the Presidency of the Medical Association of Bosnia and Herzegovina, and for eight years represented Jajce on the Presidency of the republic's Ecological Alliance. He led the Jajce Academic Club until his death. After the war he supported the return of Bosniaks and the rebuilding of the Sultan Bajazid Mosque in Jezero. At his own wish he was buried beside his parents, on 4 February 2012.
 
+Around the 1990 elections he was president of the Jajce branch of the Union of Reform Forces of Yugoslavia, Ante Marković's party ([Zločini nad Bošnjacima Jajca, Jezera i Šipova 1992–1995](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO), 2017).
+
 Sources: [Agencija Jajce](https://www.agencija-jajce.ba/dr-enes-ribic/), [Jajce Online](https://jajce-online.com/dvanaest-godina-od-smrti-dr-enesa-ribica/).
