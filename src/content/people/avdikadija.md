@@ -24,3 +24,5 @@ Po završenom mučenju Omer-paša je dao starog kadiju okovati i s 1500 bosanski
 Prema [historiji općine Jezero](https://www.opstinajezero.org/lat/istorija/c269), naselje je od 1667. do druge polovine 19. vijeka imalo status sudske vlasti, što se slaže s predanjem o jezerskom kadiji. Sam Avdikadija se tamo ne spominje poimenice.
 
 Da je Jezero bilo centar kadiluka navodi i [knjiga o Jajcu, Jezeru i Šipovu](https://www.academia.edu/38756276/ZLO%C4%8CINI_NAD_BO%C5%A0NJACIMA_JAJCA_JEZERA_I_%C5%A0IPOVA_1992_1995_I_DIO) (Sarajevo – Jajce, 2017), prema kojoj je početkom 17. stoljeća postalo uređena kasaba.
+
+U sačuvanom prvom dijelu Jukićevog [»Putovanja iz Sarajeva u Carigrad«](https://ivanlovrenovic.com/clanci/bosna-argentina/ivan-fra-frano-jukic-putovanje-iz-sarajeva-u-carigrad) iz 1852. piše da su mu vojnici Omer-pašine prethodnice ispričali kako su porobili Jajce, Jezero i Krajinu. Epizoda s jezerskim kadijom u tom dijelu se ne nalazi, a najavljeni drugi dio putopisa nikad nije pronađen, pa izvor navedenih Jukićevih riječi još treba utvrditi.
