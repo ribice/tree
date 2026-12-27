@@ -1,5 +1,5 @@
 ---
-tagline: "Husband of Čiba Čirić"
+tagline: "Husband of Ćiba Ćirić"
 ---
 
-Wife: [Čiba](/en/people/ciba-ciric) Čirić.
+Wife: [Ćiba](/en/people/ciba-ciric) Ćirić.

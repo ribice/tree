@@ -8,7 +8,7 @@ parents: [dervis-dizdar, ciba-ciric]
 spouses:
   - halim
 photo: "/photos/hafa-dizdar.jpg"
-tagline: "Kćerka Derviša i Čibe"
+tagline: "Kćerka Derviša i Ćibe"
 ---
 
-Hafa je rođena 1936. u Glamoču. Roditelji su [Derviš](/people/dervis-dizdar) Dizdar i [Čiba](/people/ciba-ciric) Čirić. Suprug: [Halim](/people/halim) Ribić.
+Hafa je rođena 1936. u Glamoču. Roditelji su [Derviš](/people/dervis-dizdar) Dizdar i [Ćiba](/people/ciba-ciric) Ćirić. Suprug: [Halim](/people/halim) Ribić.

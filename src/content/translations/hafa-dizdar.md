@@ -1,5 +1,5 @@
 ---
-tagline: "Daughter of Derviš Dizdar and Čiba Čirić"
+tagline: "Daughter of Derviš Dizdar and Ćiba Ćirić"
 ---
 
-Hafa was born in 1936 in Glamoč. Daughter of [Derviš](/en/people/dervis-dizdar) Dizdar and [Čiba](/en/people/ciba-ciric) Čirić. Husband: [Halim](/en/people/halim) Ribić.
+Hafa was born in 1936 in Glamoč. Daughter of [Derviš](/en/people/dervis-dizdar) Dizdar and [Ćiba](/en/people/ciba-ciric) Ćirić. Husband: [Halim](/en/people/halim) Ribić.

@@ -1,5 +1,5 @@
 ---
-name: "Čiba Čirić"
+name: "Ćiba Ćirić"
 sex: "f"
 spouses:
   - dervis-dizdar

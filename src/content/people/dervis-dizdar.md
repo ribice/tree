@@ -3,7 +3,7 @@ name: "Derviš Dizdar"
 sex: "m"
 spouses:
   - ciba-ciric
-tagline: "Muž Čibe"
+tagline: "Muž Ćibe"
 ---
 
-Supruga: [Čiba](/people/ciba-ciric) Čirić.
+Supruga: [Ćiba](/people/ciba-ciric) Ćirić.
