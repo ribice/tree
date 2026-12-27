@@ -136,7 +136,7 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
     <div class="profile-title-stack">
       <p class="archive-label">
         {lineage.length > 1 ? t("person.generation", { n: lineage.length }) : t("archive.name")}
-        {living && <span class="profile-living-badge">{t("person.living")}</span>}
+        {living && <span class="profile-living-badge">{t(data.sex ? `person.living.${data.sex}` : "person.living")}</span>}
       </p>
       <h1>{data.name}</h1>
       {(data.maidenName || nickname) && (
