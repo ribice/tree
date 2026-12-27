@@ -35,7 +35,7 @@
   content: "";
   z-index: -1;
   inset: 0 0 0 36%;
-  background: url("../assets/village.webp") 81% center / cover no-repeat;
+  background: var(--hero-art, url("../assets/village.webp")) 81% center / cover no-repeat;
   mask-image: linear-gradient(90deg, transparent 7%, black 65%);
   mix-blend-mode: multiply;
   opacity: 0.92;

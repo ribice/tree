@@ -19,6 +19,7 @@ import {
 } from "../../lib/people";
 import { useTranslations, localize, type Locale } from "../../i18n/ui";
 import { displayTaglineFor } from "../../lib/display";
+import { placeArt } from "../../lib/place-art";
 import PersonMiniCard from "../ui/PersonMiniCard.astro";
 
 interface Props {
@@ -84,6 +85,7 @@ const heroMeta = [
   span && { icon: "calendar", value: spanWithAge },
   data.birthplace && { icon: "pin", value: data.birthplace },
 ].filter(Boolean) as { icon: "calendar" | "pin"; value: string }[];
+const heroArt = placeArt(data.birthplace);
 const missingFacts = [
   !data.born && t("person.unknownBirth"),
   !data.birthplace && t("person.unknownBirthplace"),
@@ -128,7 +130,7 @@ const relativeCount = miniMapGroups.reduce((sum, group) => sum + group.total, 0)
     </div>
   </nav>
 
-  <header class="profile-hero">
+  <header class="profile-hero" style={heroArt && `--hero-art: url("${heroArt}")`}>
     <Avatar name={data.name} photo={data.photo} initials={initials(data.name)}
       sex={data.sex} size="lg" lightbox class="profile-avatar" />
     <div class="profile-title-stack">
