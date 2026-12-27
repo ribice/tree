@@ -4,6 +4,7 @@ sex: "m"
 born: "2001"
 birthplace: "Breda, Noord-Brabant, Nizozemska"
 parents: [mersid, selma-paldum]
+photo: "/photos/tarik-hamza.jpg"
 tagline: "Sin Mersida i Selme"
 ---
 
