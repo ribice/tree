@@ -26,14 +26,15 @@ describe("FamilyTree structure", () => {
     expect(familyTree).not.toContain("function PillButton(");
   });
 
-  it("reveals marriage date labels only when the connector is hovered", () => {
+  it("always shows marriage and divorce years on the connector", () => {
     const treeStyles = readFileSync("src/styles/tree.css", "utf8");
 
     expect(familyTree).toContain("marriageLabel");
     expect(familyTree).toContain('className="tree-marriage-link"');
     expect(familyTree).toContain('className="tree-marriage-hitbox"');
     expect(familyTree).toContain("<text");
-    expect(treeStyles).toContain(".tree-marriage-link:hover .tree-marriage-label");
-    expect(treeStyles).toContain("opacity: 0");
+    const label = treeStyles.match(/\.tree-marriage-label \{[^}]*\}/)?.[0];
+    expect(label).toBeDefined();
+    expect(label).not.toContain("opacity");
   });
 });

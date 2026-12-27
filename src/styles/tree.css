@@ -183,13 +183,11 @@
 .tree-toggle[aria-expanded="true"] { padding: 0; font-size: 16px; }
 .tree-toggle[aria-expanded="false"], .tree-toggle:hover { background: var(--color-accent); border-color: var(--color-accent); color: white; }
 .tree-toggle::after { content: ""; position: absolute; inset: -0.45rem; }
-.tree-marriage-link:hover .tree-marriage-label { opacity: 1; }
 .tree-marriage-hitbox { pointer-events: stroke; }
 .tree-marriage-label {
   fill: var(--color-muted);
-  opacity: 0;
   paint-order: stroke; stroke: var(--color-surface); stroke-linejoin: round; stroke-width: 5px;
-  font-size: 12px; font-weight: 600; pointer-events: none; transition: opacity 0.16s ease;
+  font-size: 12px; font-weight: 600; pointer-events: none;
 }
 .tree-hint, .tree-legend { color: var(--color-muted); font-size: 0.81rem; }
 .tree-legend { gap: 1rem; }
