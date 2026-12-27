@@ -31,6 +31,8 @@ export interface TreeLabels {
   deceased: string;
   born: string;
   died: string;
+  bornFemale: string;
+  diedFemale: string;
   birthplace: string;
   female: string;
   male: string;
@@ -136,6 +138,8 @@ export default function FamilyTree({
     () => ({
       born: labels.born,
       died: labels.died,
+      bornFemale: labels.bornFemale,
+      diedFemale: labels.diedFemale,
       birthplace: labels.birthplace,
     }),
     [labels],

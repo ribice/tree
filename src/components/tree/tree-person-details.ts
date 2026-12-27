@@ -1,6 +1,7 @@
 export interface TreeTooltipPerson {
   name: string;
   treeName?: string;
+  sex?: "m" | "f";
   birthDate?: string;
   deathDate?: string;
   birthplace?: string;
@@ -10,6 +11,8 @@ export interface TreeTooltipPerson {
 export interface TreeTooltipLabels {
   born: string;
   died: string;
+  bornFemale: string;
+  diedFemale: string;
   birthplace: string;
 }
 
@@ -27,10 +30,13 @@ export function treePersonTooltip(
   labels: TreeTooltipLabels,
 ): string {
   const displayName = person.treeName || person.name;
+  const female = person.sex === "f";
+  const born = female ? labels.bornFemale : labels.born;
+  const died = female ? labels.diedFemale : labels.died;
   const lines = [displayName];
   if (displayName !== person.name) lines.push(person.name);
-  if (person.birthDate) lines.push(`${labels.born}: ${person.birthDate}`);
-  if (person.deathDate) lines.push(`${labels.died}: ${person.deathDate}`);
+  if (person.birthDate) lines.push(`${born}: ${person.birthDate}`);
+  if (person.deathDate) lines.push(`${died}: ${person.deathDate}`);
   if (person.birthplace) lines.push(`${labels.birthplace}: ${person.birthplace}`);
   if (person.tagline) lines.push(person.tagline);
   return lines.join("\n");
