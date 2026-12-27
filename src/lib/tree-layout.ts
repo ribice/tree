@@ -4,7 +4,7 @@ import type { TreeNodePerson } from "./people";
 // Box / spacing geometry (in SVG units). Shared with the renderer.
 export const BOX_W = 216;
 export const BOX_H = 90;
-export const COUPLE_GAP = 22; // gap between two spouses in a couple
+export const COUPLE_GAP = 40; // gap between two spouses, wide enough for a year label
 export const GEN_GAP = 164; // vertical distance between generations
 const SIBLING_MARGIN = 32; // extra space between adjacent units
 

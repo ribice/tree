@@ -444,6 +444,8 @@ export default function FamilyTree({
   );
 }
 
+const MARRIAGE_YEAR_LINE = 12;
+
 const marriageLabel = (married?: string, divorced?: string) => {
   if (married && divorced) return `${married} - ${divorced}`;
   return married || divorced || "";
@@ -482,6 +484,8 @@ const TreeEdges = memo(function TreeEdges({
       ))}
       {layout.marriages.map((m, i) => {
         const label = marriageLabel(m.married, m.divorcedDate);
+        // The gap between spouses fits one year, so a range is stacked.
+        const years = [m.married, m.divorcedDate].filter(Boolean);
         return (
           <g
             key={`m${i}`}
@@ -510,16 +514,17 @@ const TreeEdges = memo(function TreeEdges({
               strokeWidth={2.5}
               strokeDasharray={m.divorced ? "5 5" : undefined}
             />
-            {label && (
+            {years.map((year, line) => (
               <text
+                key={line}
                 x={(m.x1 + m.x2) / 2}
-                y={m.y - 8}
+                y={m.y - 8 - (years.length - 1 - line) * MARRIAGE_YEAR_LINE}
                 textAnchor="middle"
                 className="tree-marriage-label"
               >
-                {label}
+                {year}
               </text>
-            )}
+            ))}
           </g>
         );
       })}
