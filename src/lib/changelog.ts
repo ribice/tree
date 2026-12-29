@@ -12,6 +12,25 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-29",
+    kind: "data",
+    title: { bs: "Dopunjen profil Hidajeta Ribića", en: "Hidajet Ribić's profile expanded" },
+    summary: {
+      bs: "Dodani su podaci koje je dostavio Filmski centar Sarajevo.",
+      en: "Details provided by Film Centre Sarajevo were added.",
+    },
+    changes: {
+      bs: [
+        "Dodani su godina rođenja, period rada, saradnici i popis dokumentarnih filmova Hidajeta Ribića.",
+        "Kod Hidajeta i Šemse ispravljen je podatak o »Šolaji«: Hidajet je bio direktor filma.",
+      ],
+      en: [
+        "Hidajet Ribić's birth year, working years, collaborators and list of documentary films were added.",
+        "The note on »Šolaja« was corrected for Hidajet and Šemso: Hidajet was its production manager.",
+      ],
+    },
+  },
+  {
     date: "2026-12-25",
     kind: "data",
     title: { bs: "Biografije dopunjene javnim izvorima", en: "Biographies expanded from public sources" },
